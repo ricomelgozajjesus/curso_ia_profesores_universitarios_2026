@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La educación necesita ingeniería</title>
+<style>
+:root{
+  --bg:#f5f7f4;
+  --paper:#ffffff;
+  --ink:#17231b;
+  --muted:#5e6d63;
+  --green:#2e7d32;
+  --green2:#81c784;
+  --green3:#dcedc8;
+  --dark:#0b1f13;
+  --line:#d8e3da;
+  --soft:#eef5ef;
+  --gold:#c08a00;
+  --warn:#fff7df;
+  --blue:#eaf4f8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 90% 0%,rgba(129,199,132,.18),transparent 28%),
+    var(--bg);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  line-height:1.68;
+}
+.wrap{
+  width:min(1120px,92vw);
+  margin:0 auto;
+  padding:4vh 0 8vh;
+}
+.hero{
+  background:
+    radial-gradient(circle at 88% 16%,rgba(129,199,132,.18),transparent 24%),
+    linear-gradient(135deg,#08160e,#163a22);
+  color:white;
+  border-radius:30px;
+  padding:clamp(30px,5vw,72px);
+  box-shadow:0 24px 65px rgba(15,50,25,.18);
+  margin-bottom:28px;
+}
+.kicker{
+  color:var(--green2);
+  font-size:.82rem;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:.15em;
+}
+h1{
+  margin:.45rem 0 1rem;
+  font-size:clamp(2.4rem,5.5vw,5rem);
+  line-height:.98;
+  max-width:950px;
+}
+.lede{
+  color:#dce9df;
+  font-size:clamp(1.08rem,2vw,1.45rem);
+  max-width:920px;
+}
+.hero blockquote{
+  margin:1.8rem 0 0;
+  padding:1rem 1.2rem;
+  border-left:5px solid var(--green2);
+  background:rgba(255,255,255,.06);
+  border-radius:0 16px 16px 0;
+  font-size:clamp(1.05rem,1.9vw,1.38rem);
+}
+.note{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:clamp(22px,4vw,50px);
+  box-shadow:0 14px 38px rgba(26,66,38,.07);
+}
+.toc{
+  background:var(--soft);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:1.2rem 1.4rem;
+  margin-bottom:2rem;
+}
+.toc strong{color:var(--green)}
+.toc a{
+  color:var(--ink);
+  text-decoration:none;
+  display:inline-block;
+  margin-right:1rem;
+  padding:.18rem 0;
+}
+.toc a:hover{color:var(--green)}
+h2{
+  margin:2.6rem 0 .8rem;
+  font-size:clamp(1.55rem,2.5vw,2.3rem);
+  line-height:1.16;
+  color:#173d22;
+}
+h3{
+  margin:1.8rem 0 .55rem;
+  font-size:clamp(1.2rem,1.7vw,1.55rem);
+  color:#245c30;
+}
+p{margin:.85rem 0}
+strong{color:#153d21}
+.callout,.warning,.bluebox{
+  border-radius:0 16px 16px 0;
+  padding:1rem 1.2rem;
+  margin:1.4rem 0;
+}
+.callout{
+  background:var(--soft);
+  border-left:5px solid var(--green);
+}
+.warning{
+  background:var(--warn);
+  border-left:5px solid #d6a118;
+}
+.bluebox{
+  background:var(--blue);
+  border-left:5px solid #5b91a6;
+}
+.bigquote{
+  margin:2rem 0;
+  padding:1.35rem 1.45rem;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:linear-gradient(135deg,#f4faf5,#fff);
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(1.25rem,2.2vw,1.85rem);
+  line-height:1.45;
+}
+.diagram{
+  background:#0c1b12;
+  color:#ebf6ed;
+  border-radius:18px;
+  padding:1.15rem 1.3rem;
+  overflow:auto;
+  margin:1rem 0 1.4rem;
+  border:1px solid #264a31;
+}
+.diagram pre{
+  margin:0;
+  white-space:pre-wrap;
+  font:600 .96rem/1.58 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+.eq{
+  text-align:center;
+  background:#f7faf7;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:1rem;
+  margin:1.2rem 0;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(1.2rem,2vw,1.75rem);
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:1rem;
+  margin:1rem 0;
+}
+.card{
+  border:1px solid var(--line);
+  background:#fbfdfb;
+  border-radius:16px;
+  padding:1rem 1.1rem;
+}
+.card b{
+  display:block;
+  color:var(--green);
+  margin-bottom:.25rem;
+}
+.rule{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  gap:1rem;
+  align-items:center;
+  margin:1.6rem 0;
+}
+.rule .side{
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:1rem;
+  background:#fbfdfb;
+}
+.rule .mid{
+  font-weight:900;
+  color:var(--gold);
+  font-size:1.5rem;
+}
+hr{
+  border:0;
+  border-top:1px solid var(--line);
+  margin:2.7rem 0;
+}
+.footer{
+  margin-top:2.2rem;
+  text-align:center;
+  color:var(--muted);
+  font-size:.92rem;
+}
+@media(max-width:760px){
+  .grid,.rule{grid-template-columns:1fr}
+  .rule .mid{text-align:center}
+  .wrap{width:94vw}
+}
+@media print{
+  body{background:white}
+  .wrap{width:100%;padding:0}
+  .hero,.note{box-shadow:none}
+  .toc{display:none}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<section class="hero">
+  <div class="kicker">FIE‑IA · Nota de posicionamiento</div>
+  <h1>La educación necesita ingeniería</h1>
+  <p class="lede">No para mecanizar al estudiante. No para reducir el aprendizaje a una ecuación. Sino para dejar de improvisar los sistemas complejos que condicionan la experiencia educativa.</p>
+  <blockquote>
+    La educación no debería dejar de ser materia de la pedagogía y la psicología; debería dejar de ser materia exclusiva de ellas.
+  </blockquote>
+</section>
+
+<article class="note">
+  <nav class="toc">
+    <strong>Mapa de lectura:</strong><br>
+    <a href="#tesis">Tesis</a>
+    <a href="#limites">Por qué no basta</a>
+    <a href="#ingenieria">Qué ingeniería</a>
+    <a href="#sistema">La universidad como sistema</a>
+    <a href="#evaluacion">Evaluación</a>
+    <a href="#curriculo">Currículo</a>
+    <a href="#trayectorias">Trayectorias</a>
+    <a href="#diseno">Diseño</a>
+    <a href="#fallas">Modos de falla</a>
+    <a href="#robustez">Robustez</a>
+    <a href="#resiliencia">Resiliencia</a>
+    <a href="#ia">IA</a>
+    <a href="#tesisfinal">Tesis final</a>
+  </nav>
+
+  <section id="tesis">
+    <h2>Tesis central</h2>
+    <p>Después de reconocer la complejidad contemporánea de una universidad, resulta razonable formular una tesis que puede sonar provocadora:</p>
+
+    <div class="bigquote">
+      La educación no debería dejar de ser materia de la pedagogía y la psicología; debería dejar de ser materia exclusiva de ellas.
+    </div>
+
+    <p>Cuando educar implica diseñar sistemas complejos capaces de observar, recordar, aprender, adaptarse y mejorar, la educación se convierte también en un problema de ingeniería.</p>
+
+    <div class="callout">
+      <strong>La educación del siglo XXI debe convertirse también en un problema de ingeniería de sistemas humanos complejos.</strong>
+    </div>
+  </section>
+
+  <section id="limites">
+    <h2>1. ¿Por qué pedagogía y psicología ya no bastan por sí solas?</h2>
+
+    <p>No porque sean intelectualmente insuficientes. Son indispensables.</p>
+
+    <div class="rule">
+      <div class="side"><strong>Psicología</strong><br>¿Cómo aprende una persona?</div>
+      <div class="mid">+</div>
+      <div class="side"><strong>Pedagogía</strong><br>¿Cómo organizar una experiencia educativa?</div>
+    </div>
+
+    <p>Pero una universidad contemporánea enfrenta además preguntas como:</p>
+
+    <div class="grid">
+      <div class="card"><b>Observación</b>¿Cómo seguir miles de trayectorias sin reducir a los estudiantes a indicadores?</div>
+      <div class="card"><b>Patrones</b>¿Cómo detectar señales emergentes y cambios estructurales?</div>
+      <div class="card"><b>Memoria</b>¿Cómo preservar aprendizaje institucional y evitar empezar de cero?</div>
+      <div class="card"><b>Retroalimentación</b>¿Cómo saber si una intervención produjo consecuencias previstas o inesperadas?</div>
+      <div class="card"><b>Integración</b>¿Cómo conectar sistemas, personas, datos y decisiones?</div>
+      <div class="card"><b>Aprendizaje organizacional</b>¿Cómo hacer que la experiencia de las partes se convierta en capacidad colectiva?</div>
+    </div>
+
+    <p>Estas preguntas ya no pertenecen exclusivamente a la psicología individual ni a la pedagogía. Son también problemas de:</p>
+
+    <div class="diagram"><pre>arquitectura
+dinámica
+información
+control
+observación
+identificación
+memoria
+interfaces
+decisión
+robustez
+adaptación</pre></div>
+  </section>
+
+  <section id="ingenieria">
+    <h2>2. Pero debemos aclarar qué entendemos por “ingeniería”</h2>
+
+    <p>El argumento no consiste en afirmar:</p>
+
+    <div class="warning">
+      estudiante = máquina<br>
+      profesor = controlador<br>
+      examen = sensor perfecto<br>
+      calificación = salida verdadera
+    </div>
+
+    <p>Eso sería una caricatura mecanicista y peligrosa.</p>
+
+    <p>La propuesta apunta a una ingeniería más madura:</p>
+
+    <div class="bigquote">
+      Ingeniería de sistemas humanos complejos.
+    </div>
+
+    <p>Una ingeniería consciente de:</p>
+
+    <div class="grid">
+      <div class="card"><b>Autonomía</b>los participantes interpretan y deciden.</div>
+      <div class="card"><b>Reflexividad</b>los observadores también forman parte del sistema.</div>
+      <div class="card"><b>Significado</b>las acciones humanas no son simples transferencias físicas.</div>
+      <div class="card"><b>Historia</b>las trayectorias dependen de estados previos.</div>
+      <div class="card"><b>Poder</b>las reglas e intervenciones no son neutrales.</div>
+      <div class="card"><b>Objetivos múltiples</b>no existe una sola función de costo legítima.</div>
+    </div>
+
+    <p>Esta ingeniería se acerca a sistemas complejos, cibernética, teoría de control, diseño sociotécnico, ciencias de la información, ingeniería de sistemas, factores humanos y teoría organizacional.</p>
+  </section>
+
+  <section id="sistema">
+    <h2>3. La educación ya contiene sistemas; sólo que muchas veces no los diseñamos como tales</h2>
+
+    <p>Miremos una universidad:</p>
+
+    <div class="diagram"><pre>Estudiantes
+     ↕
+Profesores
+     ↕
+Currículo
+     ↕
+Evaluación
+     ↕
+Normativa
+     ↕
+Infraestructura
+     ↕
+Mercado laboral
+     ↕
+Sociedad</pre></div>
+
+    <p>Hay entradas, estados, perturbaciones, retardos, observaciones incompletas, retroalimentación, no linealidades, memoria, pérdida de información y decisiones locales con consecuencias globales.</p>
+
+    <div class="bigquote">
+      La universidad opera como sistema aunque no se diseñe conscientemente como sistema.
+    </div>
+
+    <p>Ésta es una de las contradicciones centrales: el sistema existe de todos modos. La ausencia de diseño explícito no elimina su arquitectura; simplemente la deja crecer por acumulación histórica.</p>
+  </section>
+
+  <section id="evaluacion">
+    <h2>4. La evaluación es un problema de observación</h2>
+
+    <p>En educación solemos representar el proceso así:</p>
+
+    <div class="diagram"><pre>enseñanza
+   ↓
+examen
+   ↓
+calificación</pre></div>
+
+    <p>Pero desde una mirada de ingeniería:</p>
+
+    <div class="diagram"><pre>Estado real de aprendizaje
+        ↓
+   no observable
+        ↓
+instrumento de evaluación
+        ↓
+medición parcial
+        ↓
+decisión docente
+        ↓
+intervención
+        ↓
+nuevo estado</pre></div>
+
+    <p>La variable que realmente nos interesa puede representarse como:</p>
+
+    <div class="eq">x(t) = estado de aprendizaje</div>
+
+    <p>pero no es directamente observable. Sólo obtenemos mediciones:</p>
+
+    <div class="eq">y(t) = h(x(t)) + η(t)</div>
+
+    <p>donde <em>h(·)</em> representa el instrumento de evaluación y <em>η(t)</em> puede incluir ansiedad, azar, copia, contexto, ruido y otras perturbaciones.</p>
+
+    <div class="callout">
+      <strong>Un examen no es aprendizaje. Es un sensor imperfecto del aprendizaje.</strong>
+    </div>
+
+    <p>Con IA generativa, ese sensor acaba de degradarse aún más. La crisis actual de evaluación puede leerse, en parte, como una crisis de observabilidad.</p>
+
+    <div class="bigquote">
+      ¿Por qué diseñamos sistemas de evaluación sin hablar seriamente de observabilidad?
+    </div>
+  </section>
+
+  <section id="curriculo">
+    <h2>5. El currículo también es un sistema dinámico</h2>
+
+    <p>Por ejemplo:</p>
+
+    <div class="diagram"><pre>Cálculo I
+   ↓
+Cálculo II
+   ↓
+Ecuaciones Diferenciales
+   ↓
+Control</pre></div>
+
+    <p>El currículo supone dependencias. Pero rara vez observamos de manera sistemática:</p>
+
+    <div class="grid">
+      <div class="card"><b>Persistencia</b>qué conocimiento permanece en el tiempo.</div>
+      <div class="card"><b>Pérdida</b>qué conceptos desaparecen antes de ser reutilizados.</div>
+      <div class="card"><b>Cuellos de botella</b>qué ideas frenan múltiples aprendizajes posteriores.</div>
+      <div class="card"><b>Propagación</b>qué errores tempranos reaparecen en cursos avanzados.</div>
+      <div class="card"><b>Retardos</b>cuánto tiempo pasa entre aprender y aplicar.</div>
+      <div class="card"><b>Dependencias reales</b>qué prerrequisitos son verdaderamente necesarios.</div>
+    </div>
+
+    <p>Una mirada de ingeniería introduce preguntas sobre estados, observabilidad, controlabilidad, perturbaciones y dinámicas en múltiples escalas temporales.</p>
+  </section>
+
+  <section id="trayectorias">
+    <h2>6. El “estado inicial de trayectoria” como idea de ingeniería educativa</h2>
+
+    <p>La exploración realizada con un roster simple adquiere aquí una dimensión mayor. A partir de pocos datos —nombre, promedio histórico, especialidad, matrícula— puede plantearse:</p>
+
+    <div class="eq">xᵢ(t₀) = estado inicial estimado del estudiante i</div>
+
+    <p>Después, nuevas observaciones actualizan la representación:</p>
+
+    <div class="diagram"><pre>t₀
+promedio histórico
+       ↓
+t₁
+asistencia
+       ↓
+t₂
+primera tarea
+       ↓
+t₃
+primer examen
+       ↓
+t₄
+patrón de participación</pre></div>
+
+    <p>Conceptualmente:</p>
+
+    <div class="eq">x̂ᵢ(t+1) = f(x̂ᵢ(t), uᵢ(t), yᵢ(t))</div>
+
+    <p>No porque el estudiante sea una máquina.</p>
+
+    <div class="callout">
+      Sino porque la trayectoria es dinámica, parcialmente observable y dependiente de historia.
+    </div>
+
+    <p>El propósito no es clasificar personas, sino construir mejores condiciones de observación y cuidado pedagógico.</p>
+  </section>
+
+  <section id="diseno">
+    <h2>7. La ingeniería introduce una palabra que la educación necesita: diseño</h2>
+
+    <p>Muchas prácticas educativas se heredan:</p>
+
+    <div class="diagram"><pre>Así damos clase
+porque así se ha dado
+
+Así examinamos
+porque así examinamos
+
+Así organizamos semestres
+porque así están organizados</pre></div>
+
+    <p>La ingeniería pregunta:</p>
+
+    <div class="grid">
+      <div class="card"><b>Objetivo</b>¿qué queremos lograr realmente?</div>
+      <div class="card"><b>Restricciones</b>¿qué limita el sistema?</div>
+      <div class="card"><b>Observación</b>¿qué medimos y qué permanece oculto?</div>
+      <div class="card"><b>Falla</b>¿cómo puede fracasar?</div>
+      <div class="card"><b>Perturbaciones</b>¿qué ocurre cuando el entorno cambia?</div>
+      <div class="card"><b>Validación</b>¿cómo sabemos si el diseño funciona?</div>
+      <div class="card"><b>Aprendizaje</b>¿cómo incorpora experiencia?</div>
+      <div class="card"><b>Rediseño</b>¿cómo mejora sin empezar desde cero?</div>
+    </div>
+
+    <p>Esto transforma la conversación educativa desde la costumbre hacia la arquitectura consciente.</p>
+  </section>
+
+  <section id="fallas">
+    <h2>8. La universidad necesita pensar en modos de falla</h2>
+
+    <p>Un ingeniero no diseña sólo para cuando todo funciona. Pregunta: <strong>¿cómo falla?</strong></p>
+
+    <p>Un sistema educativo puede fallar por:</p>
+
+    <div class="diagram"><pre>abandono
+   ↓
+rezago
+   ↓
+prerrequisitos débiles
+   ↓
+evaluación engañosa
+   ↓
+currículo desalineado
+   ↓
+sobrecarga docente
+   ↓
+pérdida de memoria
+   ↓
+decisiones tardías</pre></div>
+
+    <p>Pero normalmente cada falla se analiza por separado.</p>
+
+    <div class="bigquote">
+      ¿Cuáles son los modos de falla de nuestra facultad?
+    </div>
+
+    <p>Y todavía más importante:</p>
+
+    <div class="callout">
+      <strong>¿Cuáles son los precursores observables antes de que ocurra la falla?</strong>
+    </div>
+
+    <p>Esto conecta detección temprana, diagnóstico, mantenimiento predictivo y resiliencia con una preocupación profundamente humana: intervenir antes, no castigar después.</p>
+  </section>
+
+  <section id="robustez">
+    <h2>9. La educación necesita el concepto de robustez</h2>
+
+    <p>Un sistema educativo no debería funcionar únicamente para:</p>
+
+    <div class="diagram"><pre>estudiante ideal
++
+profesor ideal
++
+semestre ideal
++
+recursos ideales</pre></div>
+
+    <p>Debería soportar:</p>
+
+    <div class="grid">
+      <div class="card"><b>Heterogeneidad</b>diferencias de preparación y trayectorias.</div>
+      <div class="card"><b>Condiciones reales</b>enfermedad y dificultades económicas.</div>
+      <div class="card"><b>Cambio</b>nuevas tecnologías y profesores.</div>
+      <div class="card"><b>Interrupciones</b>crisis, huelgas y discontinuidades.</div>
+    </div>
+
+    <div class="bigquote">
+      ¿Qué tan robusto es nuestro sistema de formación ante perturbaciones reales?
+    </div>
+  </section>
+
+  <section id="resiliencia">
+    <h2>10. Y necesita resiliencia</h2>
+
+    <div class="rule">
+      <div class="side"><strong>Robustez</strong><br>resistir perturbaciones.</div>
+      <div class="mid">≠</div>
+      <div class="side"><strong>Resiliencia</strong><br>recuperar capacidad después de ellas.</div>
+    </div>
+
+    <p>Una universidad que experimenta pandemia, huelga, cambio tecnológico, pérdida de profesores o crisis presupuestal debería poder preguntarse:</p>
+
+    <div class="diagram"><pre>¿aprende?
+¿recuerda?
+¿se reorganiza?
+¿o simplemente regresa a cero?</pre></div>
+
+    <p>Aquí reaparece el problema de memoria institucional y la visión de FIE‑IA.</p>
+  </section>
+
+  <section id="ia">
+    <h2>11. La IA convierte esta discusión en urgente</h2>
+
+    <p>Antes podíamos decir: “sería deseable integrar datos y memoria”. Hoy existen tecnologías que vuelven parcialmente plausible otra arquitectura:</p>
+
+    <div class="grid">
+      <div class="card"><b>LLMs</b>interacción lingüística y síntesis.</div>
+      <div class="card"><b>Embeddings</b>representación semántica.</div>
+      <div class="card"><b>RAG</b>recuperación contextual de memoria.</div>
+      <div class="card"><b>Agentes</b>secuencias organizadas de acción.</div>
+      <div class="card"><b>MCP</b>conexión con herramientas y sistemas.</div>
+      <div class="card"><b>Multimodalidad</b>integración de texto, imagen, audio y documentos.</div>
+    </div>
+
+    <p>Por primera vez empieza a ser técnicamente plausible construir:</p>
+
+    <div class="diagram"><pre>Observación institucional
+        ↓
+Memoria
+        ↓
+Reconocimiento de patrones
+        ↓
+Hipótesis
+        ↓
+Intervención
+        ↓
+Seguimiento
+        ↓
+Aprendizaje institucional</pre></div>
+
+    <div class="bluebox">
+      Esto se parece mucho más a una arquitectura de ingeniería que a una aplicación aislada.
+    </div>
+  </section>
+
+  <section id="tesisfinal">
+    <h2>12. Tesis final</h2>
+
+    <div class="bigquote">
+      La educación del siglo XXI debe dejar de ser pensada exclusivamente como un problema pedagógico y psicológico. Debe convertirse también en un problema de ingeniería de sistemas humanos complejos.
+    </div>
+
+    <p>Pero esta afirmación necesita inmediatamente una protección ética y conceptual:</p>
+
+    <div class="callout">
+      <strong>No para mecanizar al estudiante, sino para dejar de improvisar los sistemas que condicionan su aprendizaje.</strong>
+    </div>
+
+    <p>Hay una formulación todavía más fuerte:</p>
+
+    <div class="bigquote">
+      Hemos tratado durante demasiado tiempo el aprendizaje como un fenómeno humano, pero los sistemas educativos como si no necesitaran ser diseñados.
+    </div>
+
+    <p>La persona es humana. Sin embargo, horarios, currículo, prerrequisitos, evaluaciones, registros, retroalimentación, mecanismos de alerta, flujos de información y memoria institucional son sistemas diseñables.</p>
+
+    <p>Y si no los diseñamos conscientemente:</p>
+
+    <div class="bigquote">
+      no dejan de existir; simplemente quedan diseñados por acumulación histórica.
+    </div>
+
+    <hr>
+
+    <h2>Formulación para el curso</h2>
+
+    <div class="bigquote">
+      <strong>La educación necesita ingeniería.</strong><br><br>
+      No porque el estudiante sea una máquina.<br>
+      No porque aprender pueda reducirse a una ecuación.<br><br>
+      Sino porque las instituciones educativas son sistemas complejos, dinámicos, parcialmente observables, llenos de retardos, incertidumbre, retroalimentación y memoria.<br><br>
+      <strong>Y hemos dejado demasiado tiempo su arquitectura al accidente histórico.</strong>
+    </div>
+
+    <p>Esta tesis conecta de manera natural la experiencia en sistemas eléctricos, control, identificación, mejora continua y organizaciones que aprenden con una nueva pregunta educativa:</p>
+
+    <div class="callout">
+      <strong>¿Cómo diseñar instituciones capaces de observar, recordar, aprender, adaptarse y mejorar sin reducir la riqueza humana de quienes las habitan?</strong>
+    </div>
+  </section>
+
+  <div class="footer">
+    Nota de trabajo para el curso “Introducción a la IA para Profesores Universitarios” · FIE‑IA · 2026
+  </div>
+</article>
+
+</main>
+</body>
+</html>

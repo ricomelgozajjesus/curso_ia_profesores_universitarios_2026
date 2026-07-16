@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sesión 2 · Recapitulación Día 1 · FIE-IA</title>
+<style>
+:root{
+  --green-dark:#1b5e20;--green:#2e7d32;--green-soft:#dcedc8;--green-pale:#f1f8e9;
+  --blue:#0d47a1;--blue-soft:#e3f2fd;--orange:#ef6c00;--orange-soft:#fff3e0;
+  --purple:#6a1b9a;--purple-soft:#f3e5f5;--ink:#263238;--muted:#546e7a;
+  --paper:#fff;--line:#d7e0d9;--shadow:0 14px 36px rgba(0,0,0,.13);
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.7;background:linear-gradient(135deg,#f1f8e9 0%,#e3f2fd 56%,#fff3e0 100%)}
+header{padding:64px 28px 88px;text-align:center;color:white;background:linear-gradient(135deg,var(--green-dark),var(--green))}
+header .tag{display:inline-block;padding:8px 18px;margin-bottom:18px;border-radius:999px;border:1px solid rgba(255,255,255,.36);background:rgba(255,255,255,.16);text-transform:uppercase;letter-spacing:.08em;font-size:.88rem;font-weight:700}
+h1{margin:0 auto 14px;max-width:1050px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.25rem,5vw,4.25rem);line-height:1.05}
+header p{max-width:900px;margin:0 auto;font-size:clamp(1.08rem,2vw,1.3rem);opacity:.96}
+main{max-width:1100px;margin:0 auto;padding:0 24px 80px}
+.meta{margin:-50px auto 34px;background:var(--paper);border-radius:28px;box-shadow:var(--shadow);border-top:8px solid var(--orange);padding:24px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.meta div{padding:16px;border-radius:18px;background:var(--green-pale);min-height:90px}
+.meta strong{display:block;margin-bottom:6px;color:var(--green-dark);text-transform:uppercase;letter-spacing:.06em;font-size:.78rem}
+.meta span{display:block;font-size:1.05rem;font-weight:700;line-height:1.35}
+section{margin:28px 0;padding:34px;border-radius:28px;background:rgba(255,255,255,.95);box-shadow:0 8px 26px rgba(0,0,0,.08);border-left:9px solid var(--green)}
+section.alt{border-left-color:var(--blue)}
+section.warn{border-left-color:var(--orange);background:linear-gradient(180deg,#fff,#fff8e1)}
+section.deep{background:linear-gradient(135deg,#263238,#37474f);color:white;border-left-color:#81c784}
+h2{margin:0 0 18px;color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.7rem,3vw,2.35rem);line-height:1.14}
+section.deep h2,section.deep h3{color:#dcedc8}
+h3{margin:18px 0 8px;color:var(--green-dark);font-size:1.25rem}
+.lead{font-size:clamp(1.12rem,1.6vw,1.28rem)}
+.phrase{margin:22px 0;padding:24px 28px;border-radius:22px;background:linear-gradient(135deg,var(--purple-soft),var(--blue-soft));border-left:8px solid var(--purple);font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.22rem,2vw,1.55rem);line-height:1.42}
+section.deep .phrase{background:rgba(255,255,255,.12);border-left-color:#dcedc8;color:white}
+ul,ol{padding-left:1.4rem}li{margin:8px 0}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.card{background:white;padding:22px;border-radius:22px;box-shadow:0 7px 20px rgba(0,0,0,.07);border:1px solid rgba(0,0,0,.05)}
+.card h3{color:var(--blue);margin-top:0}
+table{width:100%;border-collapse:collapse;background:white;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.06);margin-top:16px}
+th{background:var(--green-dark);color:white;text-align:left;padding:14px}
+td{padding:14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+.source{font-size:.94rem;color:var(--muted);border-top:1px solid var(--line);margin-top:28px;padding-top:18px}
+footer{padding:32px 20px;text-align:center;color:var(--muted);font-size:.95rem}
+@media(max-width:900px){.meta,.grid-2{grid-template-columns:1fr}}
+@media print{body{background:white}header,section.deep,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}section,.meta,.card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <div class="tag">Sesión 2 · Apertura</div>
+  <h1>Recapitulación del Día 1</h1>
+  <p>De la memoria académica de la Facultad a los tipos de memoria en IA</p>
+</header>
+
+<main>
+  <section class="meta">
+    <div><strong>Proyecto</strong><span>FIE-IA</span></div>
+    <div><strong>Nombre</strong><span>Memoria Académica Inteligente</span></div>
+    <div><strong>Momento</strong><span>Inicio de la Sesión 2</span></div>
+    <div><strong>Duración</strong><span>10–12 minutos</span></div>
+  </section>
+
+  <section class="deep">
+    <h2>Propósito de esta apertura</h2>
+    <p class="lead">Recordar el sentido del Día 1 y preparar el paso hacia la pregunta central de la Sesión 2: ¿qué significa memoria dentro de un sistema de IA?</p>
+    <div class="phrase">Ayer diseñamos la memoria académica. Hoy preguntamos qué tipos de memoria necesita una IA para apoyar la docencia, la evaluación, los laboratorios y la vida académica.</div>
+  </section>
+
+  <section>
+    <h2>Guion sugerido</h2>
+    <p>Buenos días.</p>
+    <p>Antes de entrar al tema de hoy, quiero que retomemos brevemente lo que hicimos ayer.</p>
+    <p>Ayer no empezamos el curso hablando de IA como una moda, ni como una herramienta aislada, ni como un simple chatbot. Empezamos con una pregunta más profunda:</p>
+    <div class="phrase">¿Qué tendría que recordar una IA de la Facultad de Ingeniería Eléctrica para ser realmente útil?</div>
+    <p>Esa pregunta nos llevó a una idea central:</p>
+    <div class="phrase">Una IA de la Facultad no empieza con algoritmos. Empieza con memoria organizada.</div>
+    <p>Y por memoria organizada entendimos muchas cosas:</p>
+    <ul>
+      <li>programas de curso;</li><li>apuntes;</li><li>prácticas de laboratorio;</li><li>notebooks;</li><li>rúbricas;</li><li>criterios de evaluación;</li><li>manuales;</li><li>reglamentos;</li><li>procedimientos;</li><li>bancos de ejercicios;</li><li>documentos institucionales;</li><li>experiencias acumuladas;</li><li>formas de nombrar, ordenar, validar y compartir materiales.</li>
+    </ul>
+  </section>
+
+  <section class="alt">
+    <h2>FIE-IA como primer paso</h2>
+    <p>Ayer vimos que si todo eso está disperso en computadoras personales, correos, USBs, carpetas sin nombre, archivos duplicados o documentos sin fecha, entonces la IA no puede hacer mucho más que responder desde lo general.</p>
+    <p>Pero si esa memoria se organiza, se valida, se documenta y se gobierna, entonces puede convertirse en una base para construir algo más interesante:</p>
+    <div class="grid-2">
+      <div class="card"><h3>Asistentes por materia</h3><p>Apoyo contextualizado en cursos, prácticas, ejercicios y rúbricas.</p></div>
+      <div class="card"><h3>Sistemas RAG</h3><p>Consulta de documentos propios con mayor trazabilidad.</p></div>
+      <div class="card"><h3>Generadores de materiales</h3><p>Ejercicios, guías, exámenes, rúbricas y recursos didácticos.</p></div>
+      <div class="card"><h3>Agentes académicos</h3><p>Flujos supervisados para curaduría, documentación y apoyo docente.</p></div>
+    </div>
+    <div class="phrase"><strong>FIE-IA</strong><br>Memoria Académica Inteligente para la Facultad de Ingeniería Eléctrica</div>
+    <p>FIE-IA no es todavía una plataforma completa. Pero sí es el primer paso serio: construir la memoria académica, documental y procedural que una IA de la Facultad necesitaría para existir con identidad, contexto y propósito.</p>
+  </section>
+
+  <section class="warn">
+    <h2>Gobernanza: acceso, privacidad y validación</h2>
+    <div class="phrase">No todo documento debe estar abierto. No todo material debe alimentar una IA pública. No todo dato debe circular sin cuidado.</div>
+    <table>
+      <thead><tr><th>Nivel</th><th>Sentido</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Público</strong></td><td>Material abierto o compartible sin comprometer privacidad ni confidencialidad.</td></tr>
+        <tr><td><strong>Interno Facultad</strong></td><td>Material docente o académico para profesores, academias y colaboradores autorizados.</td></tr>
+        <tr><td><strong>Restringido</strong></td><td>Evaluaciones, datos sensibles, documentos no anonimizados o información que requiere control especial.</td></tr>
+      </tbody>
+    </table>
+    <div class="phrase">Una memoria académica sin gobierno puede convertirse en desorden. Una memoria académica gobernada puede convertirse en inteligencia institucional.</div>
+  </section>
+
+  <section>
+    <h2>Memoria procedural</h2>
+    <div class="phrase">La memoria procedural de una institución es el primer agente de su inteligencia colectiva.</div>
+    <p>Antes de pensar en agentes autónomos, primero necesitamos procedimientos claros:</p>
+    <ul>
+      <li>cómo agregar un material;</li><li>cómo validarlo;</li><li>cómo nombrarlo;</li><li>cómo clasificarlo;</li><li>cómo protegerlo;</li><li>cómo prepararlo para RAG;</li><li>cómo decidir si puede usarse con IA.</li>
+    </ul>
+    <p>Un agente no empieza necesariamente como un software sofisticado. Primero puede ser una práctica ordenada, un checklist, una carpeta bien diseñada, una bitácora o una comunidad académica que aprende a documentar mejor.</p>
+  </section>
+
+  <section class="deep">
+    <h2>Resumen del Día 1</h2>
+    <div class="phrase">Ayer no construimos todavía una IA; construimos el suelo documental, ético y organizativo sobre el que una IA útil podría existir.</div>
+    <div class="phrase">Hoy diseñamos la memoria. Mañana podremos diseñar la inteligencia.</div>
+  </section>
+
+  <section class="alt">
+    <h2>Puente hacia Bateson</h2>
+    <p>Ayer hablamos de memoria académica en sentido institucional: documentos, carpetas, metadatos, procedimientos, acceso y validación.</p>
+    <p>Hoy vamos a preguntar:</p>
+    <div class="phrase">¿Qué significa memoria dentro de un sistema de IA?</div>
+    <p>Pero antes conviene detenernos en una advertencia pedagógica:</p>
+    <div class="phrase">Tener memoria no significa necesariamente aprender. Guardar información no significa aprender. Acumular documentos no significa aprender.</div>
+  </section>
+
+  <section class="warn">
+    <h2>Advertencia desde Gregory Bateson</h2>
+    <p>Bateson nos ayuda a distinguir entre recibir información y transformarse mediante el aprendizaje. En el nivel que llama <strong>Aprendizaje Cero</strong>, hay recepción de información, pero no hay cambio significativo en el receptor ni en su acción. Es decir, la información se acumula, pero no transforma la manera de pensar o actuar.</p>
+    <p>Esta distinción es fundamental para nuestro curso.</p>
+    <p>Porque FIE-IA no debe quedarse en un gran archivo. No queremos construir solamente un repositorio. No queremos una memoria pasiva. No queremos simplemente guardar PDFs.</p>
+    <p>Queremos que esa memoria ayude a transformar prácticas académicas: cómo enseñamos, cómo evaluamos, cómo diseñamos ejercicios, cómo compartimos materiales, cómo documentamos laboratorios, cómo acompañamos a los estudiantes y cómo colaboramos entre áreas.</p>
+    <div class="phrase">La memoria académica es el punto de partida. El aprendizaje institucional ocurre cuando esa memoria cambia nuestra manera de actuar.</div>
+    <p class="source">Fuente conceptual: documento compartido sobre Bateson, niveles eco-lógicos del aprendizaje y distinción entre información, memoria y aprendizaje.</p>
+  </section>
+
+  <section class="deep">
+    <h2>Entrada a la Sesión 2</h2>
+    <p>Entonces, la pregunta de hoy no será solamente:</p>
+    <div class="phrase">¿Qué puede recordar una IA?</div>
+    <p>La pregunta será más profunda:</p>
+    <div class="phrase">¿Qué tipo de memoria necesita una IA para ayudarnos a aprender, enseñar, evaluar y colaborar mejor?</div>
+    <p>Con esa pregunta entramos a la Sesión 2:</p>
+    <div class="phrase">Tipos de memoria en IA: contexto, conocimiento, experiencia y procedimientos.</div>
+  </section>
+</main>
+<footer>FIE-IA · Memoria Académica Inteligente para la Facultad de Ingeniería Eléctrica</footer>
+</body>
+</html>

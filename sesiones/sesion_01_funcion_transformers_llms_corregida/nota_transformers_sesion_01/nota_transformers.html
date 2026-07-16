@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nota técnica breve | ¿Qué son los Transformers?</title>
+  <style>
+    :root{
+      --green-dark:#1b5e20; --green:#2e7d32; --green-soft:#dcedc8; --green-pale:#f1f8e9;
+      --blue:#0d47a1; --blue-soft:#e3f2fd; --orange:#ef6c00; --orange-soft:#fff3e0;
+      --purple:#6a1b9a; --purple-soft:#f3e5f5; --ink:#263238; --muted:#546e7a;
+      --paper:#fff; --line:#e0e0e0; --shadow:0 12px 30px rgba(0,0,0,.12);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; color:var(--ink); font-family:"Segoe UI",Roboto,Arial,sans-serif;
+      background:linear-gradient(135deg,#f1f8e9,#e3f2fd,#fff3e0); line-height:1.65;
+    }
+    header{
+      background:linear-gradient(135deg,var(--green-dark),var(--green));
+      color:white; padding:60px 24px 70px; text-align:center;
+    }
+    header .tag{
+      display:inline-block; padding:8px 18px; border-radius:999px;
+      background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.35);
+      text-transform:uppercase; letter-spacing:.08em; font-size:.88rem; margin-bottom:18px;
+    }
+    header h1{
+      font-family:Georgia,"Times New Roman",serif; font-size:clamp(2.2rem,5vw,4.1rem);
+      line-height:1.05; margin:0 auto 16px; max-width:1050px;
+    }
+    header p{max-width:900px;margin:0 auto;font-size:1.18rem;opacity:.96}
+    main{max-width:1120px;margin:0 auto;padding:0 22px 70px}
+    .meta{
+      margin:-44px auto 30px; background:white; border-radius:26px; box-shadow:var(--shadow);
+      border-top:7px solid var(--orange); padding:24px; display:grid; grid-template-columns:repeat(3,1fr); gap:14px;
+    }
+    .meta div{background:#eceff1;border-radius:18px;padding:14px}
+    .meta strong{display:block;color:var(--green-dark);text-transform:uppercase;font-size:.83rem;letter-spacing:.05em}
+    section{
+      background:rgba(255,255,255,.94); border-radius:24px; padding:30px;
+      box-shadow:0 8px 24px rgba(0,0,0,.08); margin:26px 0;
+    }
+    section.lead{border-left:9px solid var(--green)}
+    section.dark{
+      color:white; background:linear-gradient(135deg,#263238,#37474f);
+      border-left:9px solid #81c784;
+    }
+    section.dark h2{color:#dcedc8}
+    h2{font-family:Georgia,"Times New Roman",serif;font-size:2rem;margin:0 0 14px;color:var(--ink)}
+    h3{margin:0 0 8px;color:var(--green-dark);font-size:1.25rem}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .tile{background:white;border:1px solid rgba(0,0,0,.06);border-radius:20px;padding:20px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+    .icon{width:48px;height:48px;border-radius:15px;background:var(--green-soft);display:grid;place-items:center;font-size:1.45rem;margin-bottom:12px}
+    .blue h3{color:var(--blue)} .blue .icon{background:var(--blue-soft)}
+    .orange h3{color:var(--orange)} .orange .icon{background:var(--orange-soft)}
+    .purple h3{color:var(--purple)} .purple .icon{background:var(--purple-soft)}
+    .svgbox{
+      background:white; border-radius:22px; padding:18px; border:1px solid var(--line);
+      overflow-x:auto; margin-top:16px;
+    }
+    svg{max-width:100%; height:auto}
+    table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:16px;background:white;margin-top:14px}
+    th{background:var(--green-dark);color:white;text-align:left;padding:13px}
+    td{border-bottom:1px solid var(--line);padding:13px;vertical-align:top}
+    tr:last-child td{border-bottom:none}
+    .formula{
+      background:#0f2027;color:white;border-radius:18px;padding:18px;text-align:center;
+      font-family:"Cambria Math","Times New Roman",serif;font-size:1.35rem;margin:16px 0;
+    }
+    .quote{
+      background:linear-gradient(135deg,var(--purple-soft),var(--blue-soft));
+      border-left:8px solid var(--purple); border-radius:20px; padding:22px;
+      font-family:Georgia,"Times New Roman",serif; font-size:1.25rem; margin:18px 0;
+    }
+    .small{color:var(--muted);font-size:.95rem}
+    footer{text-align:center;color:var(--muted);padding:32px 20px}
+    @media(max-width:900px){.meta,.grid{grid-template-columns:1fr}}
+    @media print{
+      body{background:white} header,.dark,th,.formula{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+      section,.meta,.tile{box-shadow:none;border:1px solid #ddd}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="tag">Nota técnica breve · Sesión 1</div>
+  <h1>¿Qué son los Transformers?</h1>
+  <p>Una explicación visual para profesores de ingeniería: suficiente técnica para respetar el tema, pero sencilla para no desviar el curso.</p>
+</header>
+
+<main>
+  <section class="meta">
+    <div><strong>Curso</strong><span>Introducción a la IA para Profesores Universitarios</span></div>
+    <div><strong>Sesión</strong><span>Función matemática → Transformers → LLMs</span></div>
+    <div><strong>Uso sugerido</strong><span>20–30 minutos + notebook opcional</span></div>
+  </section>
+
+  <section class="lead">
+    <h2>Idea central</h2>
+    <p>
+      Un <strong>Transformer</strong> es una arquitectura de red neuronal diseñada para transformar secuencias.
+      En lenguaje natural, esas secuencias son fragmentos de texto convertidos en tokens y vectores.
+      Su innovación principal es que usa <strong>atención</strong> para relacionar distintas partes del contexto.
+    </p>
+    <div class="quote">
+      Un Transformer no “lee” como una persona. Calcula relaciones entre representaciones y transforma esas representaciones capa por capa.
+    </div>
+  </section>
+
+  <section>
+    <h2>1. De texto a representación</h2>
+    <p>
+      Antes de procesar lenguaje, el sistema convierte el texto en tokens. Luego esos tokens se representan como vectores.
+      El modelo opera sobre números, no sobre palabras humanas directamente.
+    </p>
+    <div class="svgbox">
+      <svg viewBox="0 0 980 250" role="img" aria-label="Flujo texto tokens vectores">
+        <defs>
+          <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#2e7d32"></path>
+          </marker>
+        </defs>
+        <rect x="30" y="70" width="190" height="100" rx="18" fill="#e3f2fd" stroke="#0d47a1" stroke-width="3"/>
+        <text x="125" y="112" text-anchor="middle" font-size="23" font-weight="700" fill="#0d47a1">Texto</text>
+        <text x="125" y="145" text-anchor="middle" font-size="17" fill="#263238">"La función transforma"</text>
+
+        <line x1="230" y1="120" x2="315" y2="120" stroke="#2e7d32" stroke-width="5" marker-end="url(#arrow)"/>
+
+        <rect x="330" y="70" width="190" height="100" rx="18" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/>
+        <text x="425" y="112" text-anchor="middle" font-size="23" font-weight="700" fill="#ef6c00">Tokens</text>
+        <text x="425" y="145" text-anchor="middle" font-size="17" fill="#263238">La · función · transforma</text>
+
+        <line x1="530" y1="120" x2="615" y2="120" stroke="#2e7d32" stroke-width="5" marker-end="url(#arrow)"/>
+
+        <rect x="630" y="70" width="300" height="100" rx="18" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="3"/>
+        <text x="780" y="105" text-anchor="middle" font-size="23" font-weight="700" fill="#6a1b9a">Vectores</text>
+        <text x="780" y="140" text-anchor="middle" font-size="17" fill="#263238">[0.21, -0.74, 0.18, ...]</text>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Atención: la idea que cambió el juego</h2>
+    <p>
+      La atención permite que cada token “mire” a otros tokens del contexto y calcule cuáles son más relevantes.
+      Esto es útil porque el significado de una palabra depende de sus relaciones con otras palabras.
+    </p>
+    <div class="formula">Atención(Q,K,V) = softmax(QKᵀ / √d) V</div>
+    <p class="small">
+      Para el curso no es necesario derivar esta expresión. Basta con interpretarla: el modelo calcula compatibilidades entre consultas
+      y claves, normaliza esas compatibilidades y mezcla información de los valores.
+    </p>
+    <div class="svgbox">
+      <svg viewBox="0 0 980 330" role="img" aria-label="Diagrama de atención entre tokens">
+        <defs>
+          <marker id="arrow2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#6a1b9a"></path>
+          </marker>
+        </defs>
+        <text x="490" y="38" text-anchor="middle" font-size="26" font-weight="800" fill="#263238">Cada token pondera a otros tokens</text>
+        <g font-size="20" font-weight="700">
+          <rect x="70" y="120" width="130" height="58" rx="15" fill="#e3f2fd" stroke="#0d47a1" stroke-width="3"/>
+          <text x="135" y="156" text-anchor="middle" fill="#0d47a1">La</text>
+          <rect x="250" y="120" width="170" height="58" rx="15" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/>
+          <text x="335" y="156" text-anchor="middle" fill="#ef6c00">función</text>
+          <rect x="470" y="120" width="190" height="58" rx="15" fill="#dcedc8" stroke="#2e7d32" stroke-width="3"/>
+          <text x="565" y="156" text-anchor="middle" fill="#2e7d32">transforma</text>
+          <rect x="710" y="120" width="170" height="58" rx="15" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="3"/>
+          <text x="795" y="156" text-anchor="middle" fill="#6a1b9a">datos</text>
+        </g>
+        <path d="M335,120 C330,70 555,70 565,120" fill="none" stroke="#6a1b9a" stroke-width="5" marker-end="url(#arrow2)"/>
+        <path d="M565,178 C560,245 790,245 795,178" fill="none" stroke="#0d47a1" stroke-width="5" marker-end="url(#arrow2)"/>
+        <path d="M335,178 C335,260 135,260 135,178" fill="none" stroke="#ef6c00" stroke-width="4" stroke-dasharray="8,7" marker-end="url(#arrow2)"/>
+        <text x="450" y="70" font-size="17" fill="#6a1b9a">relación fuerte</text>
+        <text x="610" y="268" font-size="17" fill="#0d47a1">relación contextual</text>
+        <text x="190" y="283" font-size="17" fill="#ef6c00">relación débil o secundaria</text>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. La arquitectura: bloques que se apilan</h2>
+    <p>
+      Un Transformer se construye con bloques. Cada bloque combina atención, transformaciones no lineales,
+      normalización y conexiones residuales. Para el curso basta con conservar esta idea:
+      <strong>la información se transforma en capas, pero en cada capa el contexto completo puede influir.</strong>
+    </p>
+    <div class="svgbox">
+      <svg viewBox="0 0 980 430" role="img" aria-label="Bloques de un transformer">
+        <defs>
+          <marker id="arrow3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#2e7d32"></path>
+          </marker>
+        </defs>
+        <rect x="70" y="40" width="230" height="70" rx="18" fill="#e3f2fd" stroke="#0d47a1" stroke-width="3"/>
+        <text x="185" y="83" text-anchor="middle" font-size="22" font-weight="700" fill="#0d47a1">Embeddings</text>
+
+        <line x1="300" y1="75" x2="385" y2="75" stroke="#2e7d32" stroke-width="5" marker-end="url(#arrow3)"/>
+
+        <rect x="400" y="25" width="250" height="290" rx="22" fill="#ffffff" stroke="#2e7d32" stroke-width="4"/>
+        <text x="525" y="62" text-anchor="middle" font-size="24" font-weight="800" fill="#2e7d32">Bloque Transformer</text>
+
+        <rect x="440" y="90" width="170" height="55" rx="14" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="3"/>
+        <text x="525" y="124" text-anchor="middle" font-size="18" font-weight="700" fill="#6a1b9a">Self-Attention</text>
+
+        <rect x="440" y="165" width="170" height="55" rx="14" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/>
+        <text x="525" y="199" text-anchor="middle" font-size="18" font-weight="700" fill="#ef6c00">Feed Forward</text>
+
+        <rect x="440" y="240" width="170" height="45" rx="14" fill="#dcedc8" stroke="#2e7d32" stroke-width="3"/>
+        <text x="525" y="269" text-anchor="middle" font-size="17" font-weight="700" fill="#2e7d32">Normalización</text>
+
+        <line x1="650" y1="75" x2="735" y2="75" stroke="#2e7d32" stroke-width="5" marker-end="url(#arrow3)"/>
+
+        <rect x="750" y="40" width="170" height="70" rx="18" fill="#dcedc8" stroke="#2e7d32" stroke-width="3"/>
+        <text x="835" y="83" text-anchor="middle" font-size="22" font-weight="700" fill="#2e7d32">Salida</text>
+
+        <text x="525" y="370" text-anchor="middle" font-size="20" fill="#263238">Este bloque se repite muchas veces en modelos grandes</text>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. ¿Por qué esto dio origen a los LLMs?</h2>
+    <table>
+      <thead>
+        <tr><th>Propiedad</th><th>Por qué importa</th><th>Lectura para profesores de ingeniería</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Procesamiento paralelo</td>
+          <td>Permite entrenar con grandes colecciones de texto de manera eficiente.</td>
+          <td>A diferencia de modelos puramente secuenciales, muchos cálculos pueden organizarse en paralelo.</td>
+        </tr>
+        <tr>
+          <td>Atención al contexto</td>
+          <td>El modelo puede relacionar partes distantes de una secuencia.</td>
+          <td>El significado no depende solo de la palabra actual, sino de relaciones globales.</td>
+        </tr>
+        <tr>
+          <td>Escalamiento</td>
+          <td>Más datos, parámetros y cómputo pueden producir capacidades emergentes.</td>
+          <td>La arquitectura se vuelve una plataforma general para lenguaje, código y razonamiento asistido.</td>
+        </tr>
+        <tr>
+          <td>Interacción textual</td>
+          <td>El usuario puede guiar al modelo con instrucciones, ejemplos y contexto.</td>
+          <td>El prompt se vuelve una forma de programar en lenguaje natural.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="dark">
+    <h2>Mensaje pedagógico para la sesión</h2>
+    <p>
+      No necesitamos que todos los profesores deriven la arquitectura Transformer.
+      Sí necesitamos que entiendan tres ideas: el texto se representa numéricamente,
+      la atención calcula relaciones dentro del contexto, y los LLMs son transformers escalados que generan lenguaje.
+    </p>
+    <p>
+      A partir de ahí podemos pasar a lo importante para el curso: contexto, memoria, RAG, agentes y MCP.
+    </p>
+  </section>
+
+  <section>
+    <h2>Notebook de apoyo en Colab</h2>
+    <p>
+      La nota se acompaña con un notebook opcional. El notebook no busca entrenar un LLM, sino mostrar de manera visual:
+    </p>
+    <ul>
+      <li>Cómo un texto se divide en tokens de manera simplificada.</li>
+      <li>Cómo una matriz de atención puede interpretarse como pesos entre palabras.</li>
+      <li>Cómo comparar una explicación conceptual generada por un chatbot.</li>
+      <li>Cómo hacer una primera llamada opcional a Gemini API desde Colab, si el participante cuenta con una API key.</li>
+    </ul>
+    <p class="small">
+      ChatGPT y Gemini pueden presentarse como chatbots de uso general en esta etapa. Claude puede reservarse para una sesión posterior sobre agentes y flujos de trabajo más amplios.
+    </p>
+  </section>
+
+  <section>
+    <h2>Referencias mínimas</h2>
+    <ul>
+      <li>Vaswani et al. (2017), <em>Attention Is All You Need</em>.</li>
+      <li>Google AI for Developers, <em>Gemini API quickstart</em>.</li>
+      <li>OpenAI, página oficial de ChatGPT.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  Curso: Introducción a la IA para Profesores Universitarios · Sesión 1 · Transformers y LLMs
+</footer>
+</body>
+</html>

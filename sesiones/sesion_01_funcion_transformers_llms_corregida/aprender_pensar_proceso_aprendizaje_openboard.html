@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Cómo aprendemos?</title>
+<style>
+:root{
+  --g:#2e7d32;--gd:#1b5e20;--gs:#dcedc8;
+  --b:#1565c0;--bs:#e3f2fd;
+  --o:#ef6c00;--os:#fff3e0;
+  --p:#6a1b9a;--ps:#f3e5f5;
+  --ink:#263238;--muted:#546e7a;--w:#fff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;font-family:Arial,sans-serif;color:var(--ink);
+  background:linear-gradient(135deg,#f8fbf6,#eef7ff 60%,#fff8ef);
+}
+.slide{min-height:100vh;padding:28px 34px;display:grid;grid-template-rows:auto auto 1fr auto;gap:18px}
+header{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gd)}
+h1{margin:6px 0 0;font-family:Georgia,serif;font-size:clamp(2rem,4vw,3.6rem);line-height:1;color:var(--gd)}
+.subtitle{max-width:560px;text-align:right;color:var(--muted);font-size:1rem;line-height:1.45}
+.idea{
+  background:var(--w);border-radius:20px;padding:16px 22px;border-left:8px solid var(--g);
+  box-shadow:0 8px 22px rgba(0,0,0,.08);font-family:Georgia,serif;font-size:1.22rem
+}
+.main{display:grid;grid-template-columns:1fr 1fr 1.18fr;gap:18px;min-height:0}
+.card{
+  background:rgba(255,255,255,.96);border-radius:24px;padding:22px;position:relative;overflow:hidden;
+  box-shadow:0 10px 26px rgba(0,0,0,.08);transition:.2s ease
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(0,0,0,.13)}
+.card:before{content:"";position:absolute;inset:0 auto 0 0;width:8px}
+.learn:before{background:var(--o)} .think:before{background:var(--p)} .reflect:before{background:var(--b)}
+.num{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:white;font-weight:800;margin-bottom:12px}
+.learn .num{background:var(--o)} .think .num{background:var(--p)} .reflect .num{background:var(--b)}
+h2{margin:0 0 12px;font-family:Georgia,serif;font-size:clamp(1.5rem,2.2vw,2.2rem)}
+.learn h2{color:var(--o)} .think h2{color:var(--p)} .reflect h2{color:var(--b)}
+.definition{font-size:1.05rem;line-height:1.5}
+.key{margin-top:14px;padding:13px 15px;border-radius:16px;font-family:Georgia,serif;font-size:1.06rem;line-height:1.4}
+.learn .key{background:var(--os)} .think .key{background:var(--ps)} .reflect .key{background:var(--bs)}
+.question{font-size:1.15rem;font-weight:800;margin-bottom:12px}
+textarea{
+  width:100%;min-height:165px;border:2px solid #bbdefb;border-radius:18px;padding:14px 16px;
+  font:inherit;font-size:1rem;line-height:1.45;resize:vertical;outline:none
+}
+textarea:focus{border-color:var(--b);box-shadow:0 0 0 4px rgba(21,101,192,.1)}
+.prompts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.chip{border:1px solid #bbdefb;border-radius:999px;padding:8px 10px;background:white;color:#0d47a1;cursor:pointer}
+.chip:hover{background:var(--bs)}
+.reveal{margin-top:12px;padding:12px 14px;border-radius:14px;background:#f5f7f8;color:var(--muted);font-size:.92rem;display:none}
+.card:hover .reveal{display:block}
+footer{
+  display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;
+  background:linear-gradient(135deg,var(--gd),var(--g));color:white;border-radius:20px;padding:14px 20px
+}
+.closing{font-family:Georgia,serif;font-size:1.16rem}.fie{font-size:.88rem;color:var(--gs);white-space:nowrap}
+@media(max-width:1000px){.main{grid-template-columns:1fr}.subtitle{text-align:left}header{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="slide">
+<header>
+  <div>
+    <div class="eyebrow">Antes de hablar de Inteligencia Artificial</div>
+    <h1>¿Cómo aprendemos?</h1>
+  </div>
+  <div class="subtitle">Una actividad sorprendentemente difícil: describir el proceso central de nuestra vida académica.</div>
+</header>
+
+<div class="idea">“Nuestra actividad principal en la Facultad es aprender. Sin embargo, pocas veces hacemos explícito cómo aprendemos.”</div>
+
+<div class="main">
+  <section class="card learn">
+    <div class="num">1</div>
+    <h2>Aprender</h2>
+    <div class="definition">
+      Es <strong>transformarse</strong>: cambiar una capacidad, una comprensión, una forma de interpretar o una manera de actuar a partir de la experiencia.
+    </div>
+    <div class="key"><strong>Aprender cambia la estructura.</strong><br>Después de aprender, ya no respondemos exactamente igual.</div>
+    <div class="reveal">Pregunta de fondo: ¿qué cambió en mí después de esta experiencia?</div>
+  </section>
+
+  <section class="card think">
+    <div class="num">2</div>
+    <h2>Pensar</h2>
+    <div class="definition">
+      Es trabajar reflexivamente con lo que percibimos, recordamos, sabemos o imaginamos:
+      <strong>comparar, distinguir, preguntar, inferir, dudar, relacionar y juzgar.</strong>
+    </div>
+    <div class="key"><strong>Pensar examina y reorganiza.</strong><br>No solo usa lo aprendido: también lo cuestiona.</div>
+    <div class="reveal">Pregunta de fondo: ¿qué relaciones, dudas o posibilidades estoy construyendo?</div>
+  </section>
+
+  <section class="card reflect">
+    <div class="num">3</div>
+    <h2>Haz explícito tu proceso</h2>
+    <div class="question">¿Cómo aprendes tú?</div>
+    <textarea id="r" placeholder="Describe tu proceso real: ¿lees, preguntas, practicas, explicas, te equivocas, comparas, escribes, discutes, modelas...?"></textarea>
+    <div class="prompts">
+      <button class="chip" onclick="addText('Relaciono lo nuevo con algo que ya conozco. ')">Relaciono</button>
+      <button class="chip" onclick="addText('Explico la idea con mis propias palabras. ')">Explico</button>
+      <button class="chip" onclick="addText('Aprendo al resolver problemas y cometer errores. ')">Practico</button>
+      <button class="chip" onclick="addText('Contrasto mis ideas con otras personas. ')">Dialogo</button>
+    </div>
+    <div class="key">Hacer explícito el proceso permite <strong>descubrir oportunidades de mejora</strong> y quizá aprender a influir conscientemente en cómo aprendemos.</div>
+  </section>
+</div>
+
+<footer>
+  <div class="closing">“Antes de preguntar qué puede aprender una IA, conviene preguntarnos: ¿cómo aprendemos nosotros?”</div>
+  <div class="fie">FIE-IA · Apertura conceptual</div>
+</footer>
+</div>
+
+<script>
+function addText(t){var b=document.getElementById('r');b.value+=t;b.focus();}
+</script>
+</body>
+</html>

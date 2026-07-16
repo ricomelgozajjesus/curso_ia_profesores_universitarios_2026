@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engelbart · H-LAM/T</title>
+<style>
+:root{
+  --g:#2e7d32;
+  --gd:#1b5e20;
+  --gs:#dcedc8;
+  --cream:#fbf8ef;
+  --gold:#a97816;
+  --blue:#0d47a1;
+  --blue-soft:#e3f2fd;
+  --ink:#263238;
+  --muted:#546e7a;
+  --white:#fff;
+  --purple:#6a1b9a;
+  --purple-soft:#f3e5f5;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Arial,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 10% 8%, rgba(220,237,200,.95), transparent 30%),
+    linear-gradient(135deg,#fbfdf8 0%,#eef7ff 65%,#fff8ef 100%);
+}
+.slide{
+  min-height:100vh;
+  padding:26px 32px;
+  display:grid;
+  grid-template-rows:auto auto 1fr auto;
+  gap:18px;
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  gap:24px;
+  align-items:flex-start;
+}
+.eyebrow{
+  text-transform:uppercase;
+  letter-spacing:.11em;
+  color:var(--g);
+  font-weight:800;
+  font-size:.78rem;
+}
+h1{
+  margin:5px 0 0;
+  color:var(--gd);
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(2.2rem,4.3vw,4rem);
+  line-height:1;
+}
+.subtitle{
+  max-width:560px;
+  text-align:right;
+  color:var(--muted);
+  font-size:1rem;
+  line-height:1.45;
+}
+.lead{
+  background:var(--white);
+  border-left:8px solid var(--g);
+  border-radius:20px;
+  padding:16px 22px;
+  box-shadow:0 8px 22px rgba(0,0,0,.08);
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(1.02rem,1.6vw,1.32rem);
+  line-height:1.42;
+}
+.main{
+  display:grid;
+  grid-template-columns:1.05fr 1fr;
+  gap:20px;
+  min-height:0;
+}
+.panel{
+  background:rgba(255,255,255,.96);
+  border-radius:26px;
+  padding:22px;
+  box-shadow:0 10px 28px rgba(0,0,0,.08);
+  position:relative;
+  overflow:hidden;
+}
+.panel:before{
+  content:"";
+  position:absolute;
+  inset:0 auto 0 0;
+  width:8px;
+}
+.left:before{background:var(--g)}
+.right:before{background:var(--purple)}
+h2{
+  margin:0 0 14px;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(1.6rem,2.4vw,2.3rem);
+}
+.left h2{color:var(--g)}
+.right h2{color:var(--purple)}
+
+.quote{
+  padding:14px 16px;
+  border-radius:16px;
+  background:var(--gs);
+  line-height:1.48;
+  font-size:1.03rem;
+  margin-bottom:14px;
+}
+.key{
+  margin-top:12px;
+  padding:14px 16px;
+  border-radius:16px;
+  background:var(--purple-soft);
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:1.08rem;
+  line-height:1.42;
+}
+.system{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin-top:18px;
+  align-items:stretch;
+}
+.block{
+  border-radius:18px;
+  padding:14px 10px;
+  text-align:center;
+  min-height:125px;
+  background:var(--cream);
+  border:2px solid var(--gold);
+  transition:.18s ease;
+  cursor:default;
+}
+.block:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 20px rgba(0,0,0,.12);
+  background:#fffaf0;
+}
+.block strong{
+  display:block;
+  color:var(--gd);
+  margin-bottom:8px;
+  font-size:1rem;
+}
+.block span{
+  font-size:.88rem;
+  line-height:1.3;
+  color:var(--muted);
+}
+.plus{
+  display:none;
+}
+.result{
+  margin-top:18px;
+  padding:18px;
+  border-radius:18px;
+  background:linear-gradient(135deg,var(--gd),var(--g));
+  color:white;
+  text-align:center;
+}
+.result strong{
+  display:block;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:1.5rem;
+  margin-bottom:6px;
+}
+.result span{
+  color:var(--gs);
+}
+.hlam{
+  margin-top:14px;
+  padding:14px 16px;
+  border-radius:16px;
+  border:2px dashed var(--blue);
+  background:var(--blue-soft);
+}
+.hlam strong{
+  color:var(--blue);
+}
+.reveal{
+  margin-top:12px;
+  padding:12px 14px;
+  background:#f5f7f8;
+  border-radius:14px;
+  color:var(--muted);
+  display:none;
+  font-size:.92rem;
+  line-height:1.4;
+}
+.panel:hover .reveal{
+  display:block;
+}
+footer{
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  gap:20px;
+  background:linear-gradient(135deg,var(--gd),var(--g));
+  color:white;
+  border-radius:20px;
+  padding:14px 20px;
+}
+.closing{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:1.18rem;
+}
+.source{
+  font-size:.82rem;
+  color:var(--gs);
+  text-align:right;
+}
+@media(max-width:1050px){
+  .main{grid-template-columns:1fr}
+  .subtitle{text-align:left}
+  header{flex-direction:column}
+  .system{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="slide">
+
+<header>
+  <div>
+    <div class="eyebrow">Douglas Engelbart · 1962</div>
+    <h1>¿Dónde está la inteligencia?</h1>
+  </div>
+  <div class="subtitle">
+    Una lectura del marco H-LAM/T para pensar la inteligencia como propiedad del sistema completo, no del humano o la máquina aislados.
+  </div>
+</header>
+
+<div class="lead">
+  En su informe de 1962, Engelbart propone visualizar el sistema que quiere mejorar como un
+  <strong>ser humano entrenado junto con su lenguaje, artefactos y metodología</strong>.
+</div>
+
+<div class="main">
+
+  <section class="panel left">
+    <h2>La idea central</h2>
+
+    <div class="quote">
+      Aceptar el término <strong>“intelligence amplification”</strong> no significa simplemente aumentar una supuesta inteligencia humana nativa.
+    </div>
+
+    <div class="quote">
+      La meta es organizar las capacidades intelectuales humanas en
+      <strong>niveles superiores de estructuración sinérgica</strong>.
+    </div>
+
+    <div class="system">
+      <div class="block">
+        <strong>Human</strong>
+        <span>Persona entrenada, capaz de observar, decidir y actuar.</span>
+      </div>
+      <div class="block">
+        <strong>Language</strong>
+        <span>Lenguaje, símbolos y formas de representar.</span>
+      </div>
+      <div class="block">
+        <strong>Artifacts</strong>
+        <span>Herramientas y extensiones de la capacidad humana.</span>
+      </div>
+      <div class="block">
+        <strong>Methodology</strong>
+        <span>Procedimientos, estrategias y formas de organizar la acción.</span>
+      </div>
+    </div>
+
+    <div class="result">
+      <strong>Sistema aumentado</strong>
+      <span>La capacidad emerge de la organización sinérgica del conjunto.</span>
+    </div>
+
+    <div class="reveal">
+      Pregunta para el grupo: si mejoramos solo la herramienta, ¿mejora necesariamente la inteligencia del sistema?
+    </div>
+  </section>
+
+  <section class="panel right">
+    <h2>Dicho con mis palabras</h2>
+
+    <div class="key">
+      <strong>Para Engelbart, la inteligencia no está solo en el individuo.</strong><br>
+      Está en la organización sinérgica de capacidades humanas, lenguaje, símbolos, procedimientos y artefactos.
+    </div>
+
+    <div class="hlam">
+      <strong>H-LAM/T</strong><br><br>
+      <em>Human using Language, Artifacts, and Methodology, in which he is Trained.</em>
+    </div>
+
+    <div class="quote" style="margin-top:14px;background:#f7f2fb">
+      Engelbart sostiene que la entidad que posee la inteligencia amplificada es el
+      <strong>sistema H-LAM/T resultante</strong>, no el humano aislado ni la máquina aislada.
+    </div>
+
+    <div class="key">
+      <strong>Consecuencia para FIE-IA:</strong><br>
+      La inteligencia institucional no estaría en el LLM. Estaría en el sistema completo:
+      profesores, memoria académica, lenguaje, documentos, métodos, herramientas, agentes y prácticas de validación.
+    </div>
+
+    <div class="reveal">
+      Pregunta de fondo: ¿estamos comprando herramientas o diseñando sistemas aumentados?
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="closing">
+    “La inteligencia amplificada no pertenece a la herramienta: pertenece al sistema organizado.”
+  </div>
+  <div class="source">
+    Inspirado en Engelbart, <em>Augmenting Human Intellect: A Conceptual Framework</em> (1962).
+  </div>
+</footer>
+
+</div>
+</body>
+</html>

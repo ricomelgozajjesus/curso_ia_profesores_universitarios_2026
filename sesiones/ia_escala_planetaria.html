@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>IA: una transformación a escala planetaria</title>
+<style>
+  :root{
+    --bg:#07130e; --bg2:#0b2017; --card:#10271d; --line:rgba(255,255,255,.12);
+    --green:#81c784; --lime:#dcedc8; --white:#f6fff8; --muted:#b7c9bf; --gold:#ffd166;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--white);overflow:hidden}
+  body{background:
+    radial-gradient(circle at 82% 15%, rgba(129,199,132,.16), transparent 26%),
+    radial-gradient(circle at 10% 90%, rgba(46,125,50,.24), transparent 35%),
+    linear-gradient(135deg,var(--bg),var(--bg2));}
+  .slide{height:100vh;min-height:620px;padding:4.5vh 5vw 3vh;display:grid;grid-template-rows:auto 1fr auto;gap:2.3vh}
+  .eyebrow{font-size:clamp(12px,1.2vw,18px);letter-spacing:.18em;text-transform:uppercase;color:var(--green);font-weight:800}
+  h1{font-size:clamp(34px,4.6vw,76px);line-height:.98;margin:.45vh 0 0;max-width:1150px;letter-spacing:-.035em}
+  h1 span{color:var(--green)}
+  .grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:1.4vw;min-height:0}
+  .card{position:relative;border:1px solid var(--line);border-radius:22px;background:linear-gradient(155deg,rgba(255,255,255,.075),rgba(255,255,255,.025));padding:clamp(16px,1.6vw,28px);overflow:hidden;box-shadow:0 16px 50px rgba(0,0,0,.16)}
+  .card::after{content:"";position:absolute;inset:auto -30% -70% 20%;height:170px;background:radial-gradient(circle,rgba(129,199,132,.12),transparent 65%)}
+  .hero{grid-row:1/3;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,rgba(46,125,50,.34),rgba(255,255,255,.025))}
+  .kicker{font-size:clamp(13px,1.1vw,17px);color:var(--muted);font-weight:650;text-transform:uppercase;letter-spacing:.08em}
+  .big{font-size:clamp(56px,8.4vw,132px);line-height:.85;font-weight:900;letter-spacing:-.07em;color:var(--lime);margin:1vh 0}
+  .big small{font-size:.32em;letter-spacing:-.02em;color:var(--green)}
+  .statement{font-size:clamp(18px,2vw,31px);line-height:1.12;font-weight:750;max-width:560px}
+  .sub{font-size:clamp(12px,1.05vw,16px);line-height:1.35;color:var(--muted);max-width:590px}
+  .num{font-size:clamp(38px,4vw,66px);line-height:.95;font-weight:900;letter-spacing:-.055em;color:var(--white);margin:.65vh 0}
+  .num.green{color:var(--green)} .num.gold{color:var(--gold)}
+  .label{font-size:clamp(15px,1.55vw,24px);line-height:1.15;font-weight:760;max-width:420px}
+  .detail{font-size:clamp(11px,.95vw,15px);line-height:1.3;color:var(--muted);margin-top:1vh}
+  .arrow{font-size:.85em;color:var(--green)}
+  .footer{display:flex;justify-content:space-between;gap:2vw;align-items:flex-end;border-top:1px solid var(--line);padding-top:1.2vh}
+  .takeaway{font-size:clamp(15px,1.45vw,23px);font-weight:700;line-height:1.2;max-width:920px}
+  .takeaway b{color:var(--green)}
+  .sources{font-size:clamp(9px,.7vw,11px);line-height:1.35;color:#8ca398;text-align:right;max-width:520px}
+  .badge{display:inline-block;padding:.35em .62em;border-radius:999px;background:rgba(129,199,132,.12);border:1px solid rgba(129,199,132,.28);color:var(--green);font-size:clamp(10px,.8vw,13px);font-weight:800;margin-top:1vh}
+  @media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.hero{grid-row:auto;grid-column:1/3}.slide{overflow:auto;height:auto;min-height:100vh}.footer{flex-direction:column;align-items:flex-start}.sources{text-align:left}.big{font-size:72px}}
+</style>
+</head>
+<body>
+<main class="slide">
+  <header>
+    <div class="eyebrow">La IA ya no es una curiosidad tecnológica</div>
+    <h1>Una transformación a <span>escala planetaria</span></h1>
+  </header>
+
+  <section class="grid">
+    <article class="card hero">
+      <div>
+        <div class="kicker">Usuarios activos de IA generativa · 2026</div>
+        <div class="big">2.42<small> mil M</small></div>
+        <div class="statement">≈ 29.2% de la población mundial</div>
+        <div class="badge">Más del doble en 12 meses</div>
+      </div>
+      <p class="sub">Estimación agregada de plataformas. Puede incluir identidades duplicadas entre servicios; no equivale necesariamente a 2.42 mil millones de personas únicas.</p>
+    </article>
+
+    <article class="card">
+      <div class="kicker">Adopción global conservadora</div>
+      <div class="num green">17.8%</div>
+      <div class="label">de la población mundial en edad de trabajar usa IA</div>
+      <div class="detail">Microsoft AI Economy Institute, T1 2026. <span class="arrow">↑</span> 1.5 puntos en un trimestre.</div>
+    </article>
+
+    <article class="card">
+      <div class="kicker">Una sola plataforma</div>
+      <div class="num">700 M</div>
+      <div class="label">usuarios activos semanales de ChatGPT</div>
+      <div class="detail">OpenAI, datos reportados para 2025: ≈ 10% de la población adulta mundial.</div>
+    </article>
+
+    <article class="card">
+      <div class="kicker">Intensidad de uso</div>
+      <div class="num gold">18 mil M</div>
+      <div class="label">mensajes enviados por semana en ChatGPT</div>
+      <div class="detail">Julio de 2025. Aproximadamente 2,570 millones de mensajes por día.</div>
+    </article>
+
+    <article class="card">
+      <div class="kicker">La brecha se mueve</div>
+      <div class="num">4×</div>
+      <div class="label">mayor crecimiento de adopción en países de menores ingresos</div>
+      <div class="detail">OpenAI reportó que, a mayo de 2025, el crecimiento era >4× frente a países de mayores ingresos.</div>
+    </article>
+  </section>
+
+  <footer class="footer">
+    <div class="takeaway">La pregunta para la universidad ya no es <b>“¿llegará la IA?”</b> sino <b>“¿cómo aprenderemos a pensar con ella?”</b></div>
+    <div class="sources">Fuentes: DataReportal, Digital 2026 Mid-Year Global Update (jul. 2026); Microsoft, State of Global AI Diffusion in 2026 (may. 2026); OpenAI, How People Are Using ChatGPT (sep. 2025). Cifras con metodologías distintas; no deben sumarse entre sí.</div>
+  </footer>
+</main>
+</body>
+</html>

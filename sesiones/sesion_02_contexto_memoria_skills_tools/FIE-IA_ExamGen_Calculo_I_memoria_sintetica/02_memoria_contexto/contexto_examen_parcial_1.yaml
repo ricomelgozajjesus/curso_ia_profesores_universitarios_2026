@@ -1,0 +1,27 @@
+tipo_examen: parcial_1
+materia: Calculo I
+nivel: primer semestre de ingenieria
+duracion_minutos: 90
+numero_problemas: 5
+puntaje_total: 100
+estilo: desarrollo matematico con justificacion
+dificultad: progresiva
+temas_permitidos:
+  - funciones
+  - limites
+  - continuidad
+  - derivada
+  - reglas de derivacion
+  - interpretacion de derivada
+temas_prohibidos:
+  - integrales
+  - series
+  - ecuaciones diferenciales
+  - derivadas parciales
+requisitos:
+  - incluir al menos un problema conceptual
+  - incluir al menos un problema contextualizado en ingenieria
+  - incluir solucion resumida
+  - incluir rubrica
+  - incluir tabla de especificaciones
+  - incluir advertencias para validacion docente

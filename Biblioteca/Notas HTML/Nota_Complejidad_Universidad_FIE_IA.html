@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La complejidad que enfrenta hoy una universidad</title>
+<style>
+:root{
+  --bg:#f5f7f4;
+  --paper:#ffffff;
+  --ink:#16231b;
+  --muted:#5c6d62;
+  --green:#2e7d32;
+  --green2:#81c784;
+  --green3:#dcedc8;
+  --line:#d9e4db;
+  --gold:#b8860b;
+  --soft:#eef5ef;
+  --warn:#fff7df;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 90% 0%, rgba(129,199,132,.18), transparent 28%),
+    var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  line-height:1.65;
+}
+.wrap{
+  width:min(1100px,92vw);
+  margin:0 auto;
+  padding:4vh 0 8vh;
+}
+.hero{
+  background:linear-gradient(135deg,#0b1f13 0%,#163a22 100%);
+  color:white;
+  border-radius:28px;
+  padding:clamp(28px,5vw,68px);
+  box-shadow:0 22px 60px rgba(15,50,25,.18);
+  margin-bottom:28px;
+}
+.kicker{
+  color:var(--green2);
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  font-size:.82rem;
+}
+h1{
+  margin:.4rem 0 1rem;
+  font-size:clamp(2.2rem,5vw,4.7rem);
+  line-height:1.02;
+  max-width:950px;
+}
+.lede{
+  font-size:clamp(1.1rem,2vw,1.45rem);
+  color:#dce9df;
+  max-width:900px;
+}
+.hero blockquote{
+  margin:1.8rem 0 0;
+  padding:1rem 1.2rem;
+  border-left:5px solid var(--green2);
+  background:rgba(255,255,255,.06);
+  border-radius:0 14px 14px 0;
+  font-size:clamp(1.05rem,1.8vw,1.35rem);
+}
+.note{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:clamp(22px,4vw,48px);
+  box-shadow:0 14px 36px rgba(26,66,38,.07);
+}
+.toc{
+  background:var(--soft);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:1.2rem 1.4rem;
+  margin:0 0 2rem;
+}
+.toc strong{color:var(--green)}
+.toc a{
+  color:var(--ink);
+  text-decoration:none;
+  margin-right:.9rem;
+  display:inline-block;
+  padding:.2rem 0;
+}
+.toc a:hover{color:var(--green)}
+h2{
+  margin:2.5rem 0 .8rem;
+  font-size:clamp(1.55rem,2.4vw,2.25rem);
+  line-height:1.15;
+  color:#173d22;
+}
+h3{
+  margin:1.8rem 0 .55rem;
+  font-size:clamp(1.2rem,1.7vw,1.55rem);
+  color:#245c30;
+}
+p{margin:.8rem 0}
+strong{color:#153d21}
+.callout{
+  background:var(--soft);
+  border-left:5px solid var(--green);
+  border-radius:0 16px 16px 0;
+  padding:1rem 1.2rem;
+  margin:1.4rem 0;
+  font-size:1.05rem;
+}
+.warning{
+  background:var(--warn);
+  border-left:5px solid #d6a118;
+  border-radius:0 16px 16px 0;
+  padding:1rem 1.2rem;
+  margin:1.4rem 0;
+}
+.diagram{
+  background:#0c1b12;
+  color:#e9f6ec;
+  border-radius:18px;
+  padding:1.1rem 1.3rem;
+  overflow:auto;
+  margin:1rem 0 1.4rem;
+  border:1px solid #264a31;
+}
+.diagram pre{
+  margin:0;
+  font:600 .97rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  white-space:pre-wrap;
+}
+.eq{
+  text-align:center;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(1.25rem,2vw,1.75rem);
+  background:#f7faf7;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:1rem;
+  margin:1.2rem 0;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:1rem;
+}
+.card{
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:1rem 1.1rem;
+  background:#fbfdfb;
+}
+.card b{display:block;margin-bottom:.25rem;color:var(--green)}
+.bigquote{
+  margin:2rem 0;
+  padding:1.3rem 1.4rem;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:linear-gradient(135deg,#f4faf5,#ffffff);
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(1.25rem,2.2vw,1.8rem);
+  line-height:1.45;
+}
+.footer{
+  margin-top:2rem;
+  color:var(--muted);
+  font-size:.92rem;
+  text-align:center;
+}
+hr{
+  border:0;
+  border-top:1px solid var(--line);
+  margin:2.6rem 0;
+}
+@media(max-width:760px){
+  .grid{grid-template-columns:1fr}
+  .wrap{width:min(94vw,1100px)}
+}
+@media print{
+  body{background:white}
+  .wrap{width:100%;padding:0}
+  .hero,.note{box-shadow:none}
+  .toc{display:none}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">FIE‑IA · Nota de trabajo</div>
+    <h1>La complejidad que enfrenta hoy una universidad o facultad</h1>
+    <p class="lede">Una lectura sistémica inspirada en Engelbart: no se trata simplemente de tener muchos problemas, sino de operar dentro de un entorno donde múltiples sistemas cambian simultáneamente, a velocidades distintas y con fuertes interdependencias.</p>
+    <blockquote>
+      La complejidad aparece cuando la multiplicidad, interdependencia y velocidad de cambio de los procesos que una institución debe comprender superan su capacidad colectiva para observarlos, recordarlos, relacionarlos y actuar coherentemente sobre ellos.
+    </blockquote>
+  </section>
+
+  <article class="note">
+    <nav class="toc">
+      <strong>Mapa de lectura:</strong><br>
+      <a href="#tesis">Tesis central</a>
+      <a href="#c1">1. Currículo</a>
+      <a href="#c2">2. Conocimiento</a>
+      <a href="#c3">3. Evaluación</a>
+      <a href="#c4">4. IA desigual</a>
+      <a href="#c5">5. Memoria</a>
+      <a href="#c6">6. Fragmentación</a>
+      <a href="#c7">7. Preservar/cambiar</a>
+      <a href="#c8">8. Incertidumbre</a>
+      <a href="#identidades">Identidades múltiples</a>
+      <a href="#definicion">Definición</a>
+      <a href="#fieia">FIE‑IA</a>
+    </nav>
+
+    <section id="tesis">
+      <h2>Tesis central</h2>
+      <p>La complejidad que enfrenta hoy una universidad no consiste simplemente en tener “muchos problemas”. Consiste en que debe <strong>observar, decidir, enseñar, investigar y transformarse dentro de un entorno donde múltiples sistemas cambian simultáneamente, a velocidades distintas y con fuertes interdependencias</strong>.</p>
+
+      <div class="eq">
+        Complejidad del entorno &nbsp; &gt; &nbsp; capacidad institucional disponible para comprender y actuar
+      </div>
+
+      <p>Una facultad como la FIE vive varias complejidades superpuestas. Cada una, por separado, ya sería exigente. El verdadero problema es que ocurren a la vez y se retroalimentan.</p>
+    </section>
+
+    <section id="c1">
+      <h2>1. El conocimiento cambia más rápido que el currículo</h2>
+      <p>Una carrera universitaria sigue operando con ciclos largos:</p>
+
+      <div class="diagram"><pre>detectar necesidad
+      ↓
+discutir programa
+      ↓
+aprobar cambios
+      ↓
+formar profesores
+      ↓
+implementar
+      ↓
+egresan estudiantes</pre></div>
+
+      <p>Mientras tanto, áreas como la IA, el software, la industria, la regulación, las herramientas y el mercado laboral pueden cambiar en meses.</p>
+
+      <div class="callout">
+        <strong>Pregunta estructural:</strong> ¿cómo formar hoy para profesiones que cambiarán antes de que el estudiante termine la carrera?
+      </div>
+
+      <p>La dificultad no está sólo en actualizar contenidos. Está en diseñar una institución capaz de aprender mientras sigue operando.</p>
+    </section>
+
+    <section id="c2">
+      <h2>2. La universidad ya no controla el acceso al conocimiento</h2>
+      <p>Durante siglos, la arquitectura dominante podía representarse así:</p>
+
+      <div class="diagram"><pre>Universidad
+   ↓
+biblioteca
+   ↓
+profesor experto
+   ↓
+estudiante</pre></div>
+
+      <p>Hoy, el estudiante se encuentra dentro de un ecosistema distribuido:</p>
+
+      <div class="diagram"><pre>                YouTube
+                   ↓
+papers ← estudiante → ChatGPT
+                   ↑
+            cursos abiertos
+                   ↑
+          comunidades globales</pre></div>
+
+      <p>La institución ya no posee el monopolio del contenido, la explicación, el acceso a expertos, la traducción, la programación ni siquiera de la tutoría básica.</p>
+
+      <div class="bigquote">
+        Si el contenido está disponible fuera, ¿qué valor irreemplazable produce la universidad?
+      </div>
+
+      <p>Ésta no es una pregunta retórica. Obliga a reconsiderar el valor de la presencia, la comunidad, la conversación disciplinada, el laboratorio, la evaluación, la mentoría y la construcción colectiva de criterio.</p>
+    </section>
+
+    <section id="c3">
+      <h2>3. La evaluación está entrando en crisis epistemológica</h2>
+      <p>Durante décadas asumimos, más o menos implícitamente:</p>
+
+      <div class="diagram"><pre>Producto entregado
+      ≈
+evidencia de aprendizaje</pre></div>
+
+      <p>Pero ahora un ensayo, código, reporte, resumen, solución o presentación pueden ser producidos parcial o casi totalmente con IA.</p>
+
+      <p>La pregunta ya no es simplemente:</p>
+      <div class="warning"><strong>“¿Copió?”</strong></div>
+
+      <p>La pregunta se vuelve más difícil:</p>
+      <div class="callout"><strong>¿Qué evidencia observable me permite afirmar que ocurrió aprendizaje?</strong></div>
+
+      <p>Esto desplaza la discusión desde la vigilancia hacia el diseño de experiencias y evidencias auténticas de pensamiento.</p>
+    </section>
+
+    <section id="c4">
+      <h2>4. La capacidad de IA está creciendo fuera de la institución</h2>
+      <p>Dentro de una misma facultad puede coexistir una heterogeneidad extrema:</p>
+
+      <div class="diagram"><pre>Profesor A
+usa agentes, RAG, código, copilotos
+
+Profesor B
+usa ChatGPT ocasionalmente
+
+Profesor C
+lo prohíbe
+
+Profesor D
+no sabe qué puede hacer
+
+Estudiante X
+maneja IA mejor que sus profesores
+
+Administración
+sin política clara</pre></div>
+
+      <p>Entonces la facultad desarrolla capacidades individuales aisladas, pero no necesariamente una capacidad institucional organizada.</p>
+
+      <div class="bigquote">
+        Puede convertirse en una organización con músculos aislados, pero sin sistema nervioso.
+      </div>
+
+      <p>La complejidad aparece porque la innovación no se distribuye de manera homogénea, no siempre se documenta y rara vez se integra de forma explícita a una estrategia colectiva.</p>
+    </section>
+
+    <section id="c5">
+      <h2>5. La universidad produce enormes cantidades de experiencia… y olvida casi todo</h2>
+      <p>Cada semestre una facultad genera:</p>
+
+      <div class="grid">
+        <div class="card"><b>Docencia</b>programas, exámenes, rúbricas, proyectos, materiales.</div>
+        <div class="card"><b>Trayectorias</b>diagnósticos, tutorías, desempeño, patrones de riesgo.</div>
+        <div class="card"><b>Gobierno</b>minutas, acuerdos, decisiones, prioridades, conflictos.</div>
+        <div class="card"><b>Investigación</b>tesis, proyectos, datos, metodologías, experiencia acumulada.</div>
+      </div>
+
+      <p>Sin embargo, el patrón frecuente es:</p>
+
+      <div class="diagram"><pre>Semestre 1
+experiencia
+   ↓
+se archiva
+
+Semestre 2
+nuevo problema
+   ↓
+se vuelve a empezar</pre></div>
+
+      <div class="bigquote">
+        La universidad es una gran productora de conocimiento y, paradójicamente, una pobre conservadora de su propio aprendizaje operativo.
+      </div>
+
+      <p>Ésta no es sólo una cuestión documental. Es una falla de aprendizaje institucional: las partes aprenden, pero el aprendizaje no necesariamente circula, se consolida ni modifica futuras decisiones.</p>
+
+      <p>Éste es el problema de la <strong>“memoria cero”</strong>.</p>
+    </section>
+
+    <section id="c6">
+      <h2>6. Los problemas atraviesan departamentos, pero la organización permanece fragmentada</h2>
+      <p>Imaginemos un estudiante con bajo desempeño. Puede ser simultáneamente un problema de:</p>
+
+      <div class="diagram"><pre>prerrequisitos
+   +
+situación económica
+   +
+salud
+   +
+asistencia
+   +
+diseño curricular
+   +
+evaluación
+   +
+carga académica
+   +
+docencia</pre></div>
+
+      <p>Pero la universidad suele observar mediante estructuras separadas:</p>
+
+      <div class="diagram"><pre>Control escolar
+
+Academia
+
+Tutorías
+
+Departamento
+
+Profesor
+
+Dirección</pre></div>
+
+      <div class="callout">
+        <strong>El problema existe entre las unidades administrativas que intentan observarlo.</strong>
+      </div>
+
+      <p>Ésta es complejidad sistémica pura. Ningún observador individual posee la trayectoria completa.</p>
+
+      <p>Por eso el experimento de construir un <strong>estado inicial de trayectoria</strong> a partir de un roster simple resulta tan potente: transforma una lista administrativa en una representación dinámica de estudiantes y posibles trayectorias.</p>
+    </section>
+
+    <section id="c7">
+      <h2>7. La universidad debe simultáneamente preservar y transformar</h2>
+      <p>La universidad debe preservar:</p>
+
+      <div class="grid">
+        <div class="card"><b>Conocimiento</b>tradiciones, fundamentos y continuidad disciplinar.</div>
+        <div class="card"><b>Rigor</b>estándares, criterios y validación.</div>
+      </div>
+
+      <p>Pero simultáneamente debe transformar:</p>
+
+      <div class="grid">
+        <div class="card"><b>Currículo</b>contenidos, trayectorias y nuevas competencias.</div>
+        <div class="card"><b>Prácticas</b>tecnologías, evaluación, investigación y organización.</div>
+      </div>
+
+      <div class="eq">Conservar &nbsp; y &nbsp; Cambiar</div>
+
+      <p>No puede simplemente innovarlo todo. Tampoco puede simplemente preservarlo todo. La complejidad surge porque ambas exigencias son legítimas y operan al mismo tiempo.</p>
+    </section>
+
+    <section id="c8">
+      <h2>8. Debe tomar decisiones con información fragmentada y futuros inciertos</h2>
+      <p>Una facultad debe decidir:</p>
+
+      <div class="grid">
+        <div class="card"><b>Oferta</b>qué carreras abrir o transformar.</div>
+        <div class="card"><b>Talento</b>qué profesores contratar o formar.</div>
+        <div class="card"><b>Infraestructura</b>qué laboratorios, software y plataformas adquirir.</div>
+        <div class="card"><b>Competencias</b>qué enseñar, qué ignorar y qué experimentar.</div>
+      </div>
+
+      <p>Pero no conoce el futuro.</p>
+
+      <div class="warning">
+        <strong>Ejemplo:</strong> ¿cuánto debe invertir hoy una Facultad de Ingeniería Eléctrica en IA?
+      </div>
+
+      <div class="diagram"><pre>Demasiado poco
+     ↓
+riesgo de irrelevancia
+
+Demasiado y mal
+     ↓
+dependencia
+costos
+modas
+lock-in
+pérdida de capacidades propias</pre></div>
+
+      <p>Ésta es una decisión bajo incertidumbre y cambio estructural.</p>
+    </section>
+
+    <section id="identidades">
+      <h2>Una complejidad todavía más profunda: la universidad es muchas cosas a la vez</h2>
+
+      <p>Una universidad es simultáneamente:</p>
+
+      <div class="grid">
+        <div class="card"><b>Escuela</b>forma estudiantes.</div>
+        <div class="card"><b>Organización</b>coordina recursos y procesos.</div>
+        <div class="card"><b>Comunidad</b>construye pertenencia y cultura.</div>
+        <div class="card"><b>Burocracia</b>produce reglas y trazabilidad.</div>
+        <div class="card"><b>Sistema político</b>negocia intereses legítimos.</div>
+        <div class="card"><b>Productor de conocimiento</b>investiga y publica.</div>
+        <div class="card"><b>Empleador</b>gestiona carreras y condiciones laborales.</div>
+        <div class="card"><b>Custodio de memoria</b>preserva experiencia y tradición.</div>
+        <div class="card"><b>Espacio generacional</b>conecta edades y horizontes distintos.</div>
+        <div class="card"><b>Actor regional</b>afecta territorio, industria y sociedad.</div>
+      </div>
+
+      <p>Cada identidad tiene objetivos, horizontes temporales y criterios de éxito distintos.</p>
+
+      <div class="diagram"><pre>Estudiante:
+quiero graduarme
+
+Profesor:
+quiero enseñar e investigar
+
+Director:
+quiero gobernabilidad
+
+Universidad:
+quiero legitimidad
+
+Sociedad:
+quiero profesionales competentes
+
+Industria:
+quiero capacidades actuales
+
+Disciplina:
+quiero rigor
+
+Gobierno:
+quiere indicadores</pre></div>
+
+      <div class="callout">
+        Ninguno está necesariamente equivocado. Pero tampoco están automáticamente alineados.
+      </div>
+
+      <p>Ésa es complejidad: no “muchas tareas”, sino <strong>múltiples actores legítimos, múltiples escalas temporales, múltiples representaciones del problema y relaciones de retroalimentación entre decisiones</strong>.</p>
+    </section>
+
+    <section id="definicion">
+      <h2>Definición propuesta para una facultad</h2>
+
+      <div class="bigquote">
+        La complejidad de una facultad es la brecha entre la multiplicidad, interdependencia y velocidad de cambio de los procesos que debe comprender, y su capacidad colectiva para observarlos, recordarlos, relacionarlos y actuar coherentemente sobre ellos.
+      </div>
+
+      <p>Esta definición permite un giro importante: ya no observamos la complejidad como una propiedad abstracta de “un mundo difícil”, sino como una relación dinámica entre <strong>problemas</strong> y <strong>capacidad institucional</strong>.</p>
+    </section>
+
+    <section id="fieia">
+      <h2>Eso cambia completamente el significado de FIE‑IA</h2>
+
+      <p>FIE‑IA no debería presentarse simplemente como:</p>
+
+      <div class="warning"><strong>“un repositorio inteligente de documentos”</strong></div>
+
+      <p>Sino como:</p>
+
+      <div class="callout"><strong>una infraestructura para aumentar la capacidad de la Facultad de observarse a sí misma.</strong></div>
+
+      <p>Mira la diferencia:</p>
+
+      <div class="diagram"><pre>Repositorio
+¿Qué documentos tenemos?</pre></div>
+
+      <p>versus:</p>
+
+      <div class="diagram"><pre>Memoria académica inteligente
+¿Qué hemos aprendido?
+¿Qué patrones se repiten?
+¿Qué decisiones tomamos?
+¿Por qué?
+¿Qué cambió después?
+¿Qué estamos olvidando?</pre></div>
+
+      <p>Eso es mucho más grande que un sistema de búsqueda.</p>
+
+      <p>Y aquí convergen líneas intelectuales que podrían parecer separadas:</p>
+
+      <div class="diagram"><pre>Teoría General de Sistemas
+        ↓
+Organización que Aprende
+        ↓
+Arie de Geus
+        ↓
+Bateson
+        ↓
+Schön
+        ↓
+Engelbart
+        ↓
+RAG
+        ↓
+Agentes
+        ↓
+FIE‑IA</pre></div>
+
+      <p>No son intereses separados. Todos orbitan una misma pregunta:</p>
+
+      <div class="bigquote">
+        ¿Cómo puede una organización aumentar su capacidad de percibir, recordar, aprender y transformarse frente a una complejidad creciente?
+      </div>
+
+      <hr>
+
+      <h2>Pregunta central para el curso</h2>
+      <p>La IA puede presentarse no como una colección de herramientas novedosas, sino como una nueva etapa en una historia más larga de augmentación humana e institucional.</p>
+
+      <div class="eq">
+        complejidad creciente<br>
+        ↓<br>
+        insuficiencia de memoria, representación y coordinación<br>
+        ↓<br>
+        necesidad de nuevas capacidades colectivas
+      </div>
+
+      <div class="bigquote">
+        La cuestión no es únicamente qué puede hacer la IA por un profesor. La cuestión es qué nuevas capacidades de observación, memoria, aprendizaje y acción puede construir una facultad cuando aprende a integrarla como sistema.
+      </div>
+    </section>
+
+    <div class="footer">
+      Nota de trabajo para el curso “Introducción a la IA para Profesores Universitarios” · FIE‑IA · 2026
+    </div>
+  </article>
+</main>
+</body>
+</html>

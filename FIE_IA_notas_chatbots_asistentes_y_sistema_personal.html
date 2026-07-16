@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIE-IA · Elegir un asistente de IA</title>
+<style>
+:root{--g:#2e7d32;--gd:#1b5e20;--gs:#dcedc8;--cream:#fbf8ef;--gold:#a97816;--blue:#0d47a1;--blue-soft:#e3f2fd;--ink:#263238;--muted:#546e7a;--white:#fff;--purple:#6a1b9a;--purple-soft:#f3e5f5;--line:#d7e3d4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:radial-gradient(circle at 8% 3%,rgba(220,237,200,.88),transparent 24%),linear-gradient(135deg,#fbfdf8 0%,#f6fbff 55%,#fffaf1 100%);line-height:1.6}.wrapper{max-width:1180px;margin:0 auto;padding:28px 24px 70px}.hero{background:linear-gradient(135deg,var(--gd),var(--g));color:white;border-radius:28px;padding:34px 38px;box-shadow:0 16px 36px rgba(27,94,32,.18);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-80px;top:-110px;background:rgba(255,255,255,.08)}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;font-weight:800;color:var(--gs)}h1{margin:8px 0 10px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.2rem,5vw,4.4rem);line-height:1.02}.hero p{max-width:820px;margin:0;font-size:1.1rem;color:#eff8ec}.quote-big{margin:26px 0 0;background:rgba(255,255,255,.12);border-left:6px solid #fff7c7;padding:16px 20px;border-radius:14px;font-family:Georgia,"Times New Roman",serif;font-size:1.22rem}nav{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 10px}nav a{text-decoration:none;color:var(--gd);background:white;border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:.9rem;font-weight:700}section{background:rgba(255,255,255,.96);border-radius:24px;margin-top:22px;padding:28px 30px;box-shadow:0 10px 26px rgba(0,0,0,.07)}h2{margin:0 0 14px;font-family:Georgia,"Times New Roman",serif;color:var(--gd);font-size:clamp(1.6rem,3vw,2.4rem)}h3{color:var(--purple);margin:20px 0 8px;font-size:1.2rem}p{margin:10px 0}.distinction{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.card{border-radius:18px;padding:18px;border:1px solid var(--line);background:#fcfefb}.card strong{color:var(--gd);font-size:1.08rem}.code-like{margin-top:10px;padding:12px 14px;border-radius:12px;background:#eef4ef;font-family:Menlo,Consolas,monospace;font-size:.9rem}.note{background:var(--purple-soft);border-left:6px solid var(--purple);padding:15px 18px;border-radius:14px;margin:18px 0}table{width:100%;border-collapse:separate;border-spacing:0;margin-top:16px;overflow:hidden;border:1px solid var(--line);border-radius:18px}th,td{padding:14px 13px;vertical-align:top;border-bottom:1px solid #e7eee5;text-align:left}th{background:var(--gd);color:white;font-size:.92rem}tr:last-child td{border-bottom:none}tr:nth-child(even) td{background:#fafcf9}.badge{display:inline-block;padding:3px 8px;border-radius:999px;background:var(--gs);color:var(--gd);font-weight:700;font-size:.78rem;margin:3px}.activity{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}.prompt{border:2px dashed var(--gold);background:var(--cream);border-radius:18px;padding:18px}.prompt .n{width:34px;height:34px;border-radius:50%;background:var(--gold);color:white;display:inline-flex;align-items:center;justify-content:center;font-weight:800;margin-right:8px}.examples{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}.ex{padding:14px;border-radius:14px;background:#f5f7f8;color:var(--muted);font-style:italic}.closing{background:linear-gradient(135deg,#102f20,var(--gd));color:white}.closing h2{color:white}.closing blockquote{margin:18px 0 0;padding:18px 20px;border-left:6px solid var(--gs);background:rgba(255,255,255,.08);border-radius:14px;font-family:Georgia,"Times New Roman",serif;font-size:1.25rem}.footer{text-align:center;color:var(--muted);font-size:.88rem;margin-top:28px}@media(max-width:850px){.distinction,.activity,.examples{grid-template-columns:1fr}table{font-size:.9rem}th,td{padding:10px 9px}}@media print{body{background:white}.wrapper{max-width:none;padding:0}.hero,section{box-shadow:none}nav{display:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrapper">
+<header class="hero">
+  <div class="eyebrow">FIE-IA · Notas de curso</div>
+  <h1>¿Qué asistente de IA hemos elegido?</h1>
+  <p>Una conversación sobre LLM, chatbots, especialidades presumidas y la posibilidad de construir un sistema personal de inteligencia aumentada.</p>
+  <div class="quote-big">La elección de una herramienta nunca es neutral: seleccionamos también una forma de buscar, recordar, representar, verificar y actuar.</div>
+</header>
+<nav>
+  <a href="#distincion">LLM ≠ chatbot</a><a href="#familias">Familias de modelos</a><a href="#tabla">Asistentes populares</a><a href="#actividad">Actividad con colegas</a><a href="#engelbart">Lectura Engelbart</a>
+</nav>
+<section id="distincion">
+  <h2>1. Una distinción importante: LLM ≠ chatbot</h2>
+  <p>Antes de comparar asistentes conviene separar dos ideas que suelen mezclarse.</p>
+  <div class="distinction">
+    <div class="card"><strong>LLM</strong><p>Es el modelo o la familia de modelos. Contiene una arquitectura entrenada para transformar entradas en salidas y operar sobre lenguaje y otras representaciones.</p><div class="code-like">Modelo → capacidad matemática y computacional</div></div>
+    <div class="card"><strong>Chatbot / asistente</strong><p>Es el producto que organiza una experiencia de uso: interfaz, memoria, búsqueda, archivos, voz, herramientas, conectores, agentes y otros servicios.</p><div class="code-like">Producto → modelo + interfaz + memoria + herramientas</div></div>
+  </div>
+  <div class="note"><strong>Idea clave:</strong> elegir un chatbot no es exactamente lo mismo que elegir un LLM. Elegimos un sistema completo de interacción.</div>
+</section>
+<section id="familias">
+  <h2>2. Algunas familias de LLM que conviene reconocer</h2>
+  <p>Existen decenas de familias importantes y cientos de variantes. Una lista representativa, no exhaustiva, incluye:</p>
+  <p><span class="badge">GPT</span><span class="badge">Claude</span><span class="badge">Gemini</span><span class="badge">Grok</span><span class="badge">Llama</span><span class="badge">Mistral</span><span class="badge">DeepSeek</span><span class="badge">Qwen</span><span class="badge">Command</span><span class="badge">Gemma</span><span class="badge">Phi</span><span class="badge">Granite</span><span class="badge">Nemotron</span><span class="badge">Jamba</span><span class="badge">Falcon</span></p>
+  <p>Para una actividad con profesores, sin embargo, una lista enorme de modelos puede distraer. Es más fértil preguntar por los <strong>asistentes que realmente han seleccionado y usan</strong>.</p>
+</section>
+<section id="tabla">
+  <h2>3. Chatbots/asistentes populares y su “especialidad presumida”</h2>
+  <p>La expresión <strong>especialidad presumida</strong> es deliberada. No significa que un sistema sea objetivamente “el mejor”. Resume la identidad percibida, el ecosistema y las fortalezas con las que suele asociarse cada asistente.</p>
+  <table>
+    <thead><tr><th>Asistente</th><th>Empresa</th><th>Especialidad presumida</th><th>¿Por qué alguien podría elegirlo?</th></tr></thead>
+    <tbody>
+      <tr><td><strong>ChatGPT</strong></td><td>OpenAI</td><td>Generalista, razonamiento, creación, investigación y herramientas</td><td>“Puedo hacer casi todo en un mismo entorno.”</td></tr>
+      <tr><td><strong>Claude</strong></td><td>Anthropic</td><td>Escritura, análisis de documentos, código y trabajo intelectual prolongado</td><td>“Me gusta cómo piensa y escribe.”</td></tr>
+      <tr><td><strong>Gemini</strong></td><td>Google</td><td>Ecosistema Google, multimodalidad e integración con servicios</td><td>“Ya vivo en Google.”</td></tr>
+      <tr><td><strong>Microsoft Copilot</strong></td><td>Microsoft</td><td>Trabajo corporativo en Word, Excel, PowerPoint, Outlook y Teams</td><td>“Ya vivo en Microsoft 365.”</td></tr>
+      <tr><td><strong>Perplexity</strong></td><td>Perplexity</td><td>Búsqueda, investigación web y respuestas apoyadas en fuentes</td><td>“Quiero saber de dónde salió la respuesta.”</td></tr>
+      <tr><td><strong>Grok</strong></td><td>xAI</td><td>Actualidad, conversación, web y conexión con información reciente</td><td>“Quiero cercanía con lo que está ocurriendo ahora.”</td></tr>
+      <tr><td><strong>DeepSeek</strong></td><td>DeepSeek</td><td>Razonamiento, matemáticas, código y eficiencia</td><td>“Quiero buen razonamiento y acceso económico.”</td></tr>
+      <tr><td><strong>Mistral / Vibe</strong></td><td>Mistral AI</td><td>Trabajo, código, agentes, multilingüismo y ecosistema europeo</td><td>“Quiero una alternativa potente y flexible.”</td></tr>
+      <tr><td><strong>Meta AI</strong></td><td>Meta</td><td>Asistencia cotidiana integrada en productos de Meta</td><td>“Ya está donde converso.”</td></tr>
+      <tr><td><strong>NotebookLM</strong></td><td>Google</td><td>Trabajo apoyado en fuentes y documentos propios</td><td>“Quiero conversar con mis documentos.”</td></tr>
+    </tbody>
+  </table>
+  <div class="note">Esta clasificación es una <strong>síntesis interpretativa para fines didácticos</strong>. Las capacidades cambian rápidamente y se superponen entre productos.</div>
+</section>
+<section id="actividad">
+  <h2>4. Actividad participativa con los colegas</h2>
+  <p>La parte más interesante no es preguntar cuál es “el mejor chatbot”, sino descubrir cómo y por qué cada profesor ha construido —o no— una relación con alguno.</p>
+  <div class="activity">
+    <div class="prompt"><div><span class="n">1</span><strong>¿Cuál chatbot has seleccionado como tu asistente principal?</strong></div><p>Conviene dejar que las respuestas aparezcan antes de mostrar una tabla comparativa.</p></div>
+    <div class="prompt"><div><span class="n">2</span><strong>¿Por qué lo elegiste?</strong></div><p>Esta pregunta puede revelar hábitos, restricciones, confianza, ecosistemas y experiencias previas.</p></div>
+    <div class="prompt"><div><span class="n">3</span><strong>¿Qué tarea le confías más?</strong></div><p>Escribir, investigar, programar, preparar clases, analizar documentos, buscar, crear o pensar.</p></div>
+    <div class="prompt"><div><span class="n">4</span><strong>¿Qué tarea no le confiarías?</strong></div><p>Esta pregunta hace visibles los límites percibidos y el criterio humano.</p></div>
+  </div>
+  <h3>Respuestas que podrían aparecer</h3>
+  <div class="examples">
+    <div class="ex">“Uso ChatGPT porque fue el primero que conocí.”</div><div class="ex">“Uso Gemini porque tengo Gmail.”</div><div class="ex">“Uso Copilot porque la universidad nos lo proporciona.”</div><div class="ex">“Uso Claude porque me gusta cómo escribe.”</div><div class="ex">“Uso Perplexity porque me da fuentes.”</div><div class="ex">“No he escogido ninguno; uso el que aparece primero.”</div>
+  </div>
+  <div class="note">La última respuesta puede ser especialmente reveladora: <strong>¿seleccionamos conscientemente nuestro sistema de aumento intelectual o simplemente adoptamos el que encontramos primero?</strong></div>
+</section>
+<section>
+  <h2>5. Quizá no elegimos un solo chatbot</h2>
+  <p>Es posible que un profesor diga:</p>
+  <div class="code-like">“Mi asistente principal es ChatGPT.”<br>“Para buscar uso Perplexity.”<br>“Para documentos uso NotebookLM.”<br>“Para Office uso Copilot.”</div>
+  <p>Entonces emerge una idea más profunda:</p>
+  <div class="quote-big" style="background:var(--gs);color:var(--gd);border-color:var(--g)">Quizá no estamos eligiendo un chatbot. Estamos construyendo un sistema personal de inteligencia aumentada.</div>
+  <p>El asunto ya no es únicamente “qué producto uso”, sino cómo combino lenguaje, memoria, herramientas, procedimientos, fuentes, criterio y hábitos de validación.</p>
+</section>
+<section id="engelbart">
+  <h2>6. Una lectura desde Engelbart</h2>
+  <p>La pregunta puede reformularse:</p>
+  <div class="quote-big" style="background:var(--blue-soft);color:var(--blue);border-color:var(--blue)">La pregunta no es solamente qué chatbot usas. La pregunta es qué sistema humano–lenguaje–artefactos–métodos estás construyendo alrededor de ti.</div>
+  <p>Desde esta perspectiva, la inteligencia no se localiza únicamente en el modelo. Puede emerger del sistema organizado compuesto por:</p>
+  <div class="distinction">
+    <div class="card"><strong>Humano</strong><p>Experiencia, criterio, intención y responsabilidad.</p></div><div class="card"><strong>Lenguaje</strong><p>Preguntas, conceptos, representaciones y diálogo.</p></div><div class="card"><strong>Artefactos</strong><p>Chatbots, buscadores, documentos, software y dispositivos.</p></div><div class="card"><strong>Métodos</strong><p>Procedimientos, validación, comparación y formas de trabajo.</p></div>
+  </div>
+</section>
+<section class="closing">
+  <h2>7. Cierre para la sesión</h2>
+  <blockquote>La elección de una herramienta nunca es neutral: seleccionamos también una forma de buscar, recordar, representar, verificar y actuar.</blockquote>
+  <blockquote>¿Estamos escogiendo un chatbot o diseñando conscientemente nuestro propio sistema de inteligencia aumentada?</blockquote>
+</section>
+<div class="footer">FIE-IA · Notas de curso y cuaderno de trabajo · J. Jesús Rico-Melgoza</div>
+</div>
+</body>
+</html>

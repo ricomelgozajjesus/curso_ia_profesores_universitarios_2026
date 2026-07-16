@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hands-on Día 1 | Memoria Académica para IA</title>
+  <style>
+    :root{
+      --green-dark:#1b5e20; --green:#2e7d32; --green-soft:#dcedc8; --green-pale:#f1f8e9;
+      --blue:#0d47a1; --blue-soft:#e3f2fd; --orange:#ef6c00; --orange-soft:#fff3e0;
+      --purple:#6a1b9a; --purple-soft:#f3e5f5; --ink:#263238; --muted:#546e7a;
+      --line:#d9e2dc; --paper:#fff; --shadow:0 14px 36px rgba(0,0,0,.13);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.65;background:linear-gradient(135deg,#f1f8e9 0%,#e3f2fd 55%,#fff3e0 100%)}
+    header{background:linear-gradient(135deg,var(--green-dark),var(--green));color:white;padding:64px 28px 86px;text-align:center}
+    header .tag{display:inline-block;padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.08em;font-size:.9rem;margin-bottom:18px}
+    header h1{margin:0 auto 16px;max-width:1120px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.2rem,5vw,4.25rem);line-height:1.05}
+    header p{max-width:920px;margin:0 auto;font-size:clamp(1.08rem,2vw,1.32rem);opacity:.96}
+    main{max-width:1180px;margin:0 auto;padding:0 24px 80px}
+    .meta{margin:-50px auto 34px;background:var(--paper);border-radius:28px;box-shadow:var(--shadow);border-top:8px solid var(--orange);padding:26px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .meta div{background:var(--green-pale);border-radius:18px;padding:16px;min-height:94px}
+    .meta strong{display:block;color:var(--green-dark);text-transform:uppercase;letter-spacing:.055em;font-size:.82rem;margin-bottom:6px}
+    .meta span{display:block;font-weight:700;font-size:1.05rem;line-height:1.35}
+    nav{background:rgba(255,255,255,.94);border-radius:26px;padding:24px;box-shadow:0 8px 24px rgba(0,0,0,.08);margin-bottom:30px}
+    nav h2{margin-top:0}
+    .nav-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .nav-grid a{display:block;text-decoration:none;color:var(--ink);background:var(--blue-soft);border-radius:16px;padding:13px;font-weight:700;border:1px solid rgba(13,71,161,.12)}
+    section.block{background:rgba(255,255,255,.94);border-radius:28px;padding:34px;box-shadow:0 8px 26px rgba(0,0,0,.08);margin:28px 0;border-left:9px solid var(--green)}
+    section.block.alt{border-left-color:var(--blue)}
+    section.block.warn{border-left-color:var(--orange);background:linear-gradient(180deg,#ffffff,#fff8e1)}
+    section.block.deep{background:linear-gradient(135deg,#263238,#37474f);color:white;border-left-color:#81c784}
+    h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.8rem,3vw,2.35rem);line-height:1.12;margin:0 0 18px;color:var(--ink)}
+    h3{margin:0 0 10px;color:var(--green-dark);font-size:1.28rem}
+    section.block.deep h2,section.block.deep h3{color:#dcedc8}
+    .lead{font-size:clamp(1.15rem,1.5vw,1.32rem)}
+    .phrase{margin:22px 0;padding:24px 28px;border-radius:22px;background:linear-gradient(135deg,var(--purple-soft),var(--blue-soft));border-left:8px solid var(--purple);font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.25rem,2vw,1.55rem);line-height:1.45}
+    section.block.deep .phrase{background:rgba(255,255,255,.12);border-left-color:#dcedc8;color:white}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:18px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+    .card{background:white;border-radius:22px;padding:24px;box-shadow:0 7px 20px rgba(0,0,0,.07);border:1px solid rgba(0,0,0,.05)}
+    .icon{width:48px;height:48px;border-radius:15px;background:var(--green-soft);display:grid;place-items:center;font-size:1.5rem;margin-bottom:12px}
+    .blue .icon{background:var(--blue-soft)} .orange .icon{background:var(--orange-soft)} .purple .icon{background:var(--purple-soft)}
+    .blue h3{color:var(--blue)} .orange h3{color:var(--orange)} .purple h3{color:var(--purple)}
+    table{width:100%;border-collapse:collapse;background:white;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.06);margin-top:16px}
+    th{background:var(--green-dark);color:white;text-align:left;padding:14px}
+    td{padding:14px;border-bottom:1px solid var(--line);vertical-align:top}
+    tr:last-child td{border-bottom:none}
+    pre{background:#263238;color:#e8f5e9;border-radius:20px;padding:22px;overflow-x:auto;font-family:"Courier New",Consolas,monospace;font-size:.96rem;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+    .timeline{display:grid;gap:14px;margin-top:18px}
+    .step{display:grid;grid-template-columns:56px 1fr;gap:16px;background:white;border-radius:20px;padding:18px;box-shadow:0 6px 18px rgba(0,0,0,.06);align-items:start}
+    .num{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:white;font-weight:800;font-size:1.15rem}
+    .step p{margin:0;color:var(--muted)}
+    ul,ol{padding-left:1.35rem} li{margin:8px 0}
+    .footer-card{text-align:center;background:white;border-radius:28px;padding:36px;box-shadow:var(--shadow);margin-top:36px}
+    .footer-card h2{color:var(--green-dark)}
+    .footer-card p{font-size:1.18rem;margin-bottom:0}
+    footer{text-align:center;color:var(--muted);padding:32px 20px;font-size:.95rem}
+    @media(max-width:980px){.meta,.nav-grid,.grid-2,.grid-3{grid-template-columns:1fr}}
+    @media print{body{background:white}header,section.block.deep,th,pre{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav{display:none}section.block,.meta,.card,.step,.footer-card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="tag">Hands-on · Día 1</div>
+  <h1>Ordenar y documentar: memoria académica para IA</h1>
+  <p>Primer esqueleto de infraestructura documental y memoria procedural para la Facultad.</p>
+</header>
+
+<main>
+  <section class="meta">
+    <div><strong>Curso</strong><span>Introducción a la IA para Profesores Universitarios</span></div>
+    <div><strong>Día</strong><span>Día 1 · Sesión inicial</span></div>
+    <div><strong>Duración sugerida</strong><span>45–60 minutos</span></div>
+    <div><strong>Producto</strong><span>Memoria procedural inicial</span></div>
+  </section>
+
+  <nav>
+    <h2>Mapa del ejercicio</h2>
+    <div class="nav-grid">
+      <a href="#idea">Idea central</a>
+      <a href="#objetivo">Objetivo</a>
+      <a href="#folders">Estructura de folders</a>
+      <a href="#acceso">Niveles de acceso</a>
+      <a href="#flujo">Flujo de validación</a>
+      <a href="#metadatos">Metadatos</a>
+      <a href="#actividad">Dinámica hands-on</a>
+      <a href="#producto">Producto final</a>
+    </div>
+  </nav>
+
+  <section id="idea" class="block deep">
+    <h2>Idea central</h2>
+    <p class="lead">Antes de tener agentes, RAG o asistentes inteligentes, necesitamos una memoria organizada. La IA no amplifica solamente lo mejor de una institución: también puede revelar y amplificar su desorden.</p>
+    <div class="phrase">Si queremos IA útil, primero necesitamos estructura, documentos, criterios de acceso y procedimientos.</div>
+    <p>Este ejercicio convierte la discusión sobre IA en una tarea institucional concreta: ordenar, documentar y diseñar el suelo sobre el que más adelante podrán construirse RAGs, asistentes por materia y agentes académicos.</p>
+  </section>
+
+  <section id="objetivo" class="block">
+    <h2>Objetivo del ejercicio</h2>
+    <p class="lead">Al final del Día 1, los profesores habrán diseñado un primer esqueleto de infraestructura documental para la Facultad.</p>
+    <div class="grid-3">
+      <article class="card"><div class="icon">📁</div><h3>Estructura</h3><p>Diseñar folders locales y en nube para organizar materiales docentes, prácticas, notebooks, documentos y recursos.</p></article>
+      <article class="card blue"><div class="icon">🔐</div><h3>Acceso</h3><p>Definir qué materiales pueden ser públicos, internos, restringidos o no compartibles.</p></article>
+      <article class="card orange"><div class="icon">✅</div><h3>Validación</h3><p>Crear un flujo mínimo para recibir, clasificar, revisar y ubicar materiales aportados por profesores.</p></article>
+      <article class="card purple"><div class="icon">🧾</div><h3>Metadatos</h3><p>Definir fichas mínimas para que los documentos sean reutilizables por humanos, RAGs y futuros agentes.</p></article>
+      <article class="card"><div class="icon">🧠</div><h3>Memoria procedural</h3><p>Escribir procedimientos simples: cómo agregar, validar, publicar o preparar materiales para IA.</p></article>
+      <article class="card blue"><div class="icon">🤖</div><h3>Futuros agentes</h3><p>Dejar sembrada la posibilidad de automatizar tareas con agentes humanos, scripts o agentes asistidos por IA.</p></article>
+    </div>
+  </section>
+
+  <section id="folders" class="block alt">
+    <h2>Propuesta inicial de estructura de folders</h2>
+    <p>Esta estructura puede adaptarse a almacenamiento local, Drive institucional, OneDrive, GitHub o una combinación de repositorio público y espacios privados.</p>
+<pre>facultad_ia_infraestructura/
+│
+├── 00_readme_y_politicas/
+│   ├── README.md
+│   ├── politica_uso_ia.md
+│   ├── criterios_privacidad.md
+│   └── guia_nombrado_archivos.md
+│
+├── 01_programas_de_curso/
+│   ├── electrica/
+│   ├── electronica/
+│   ├── computacion/
+│   └── ciencias_basicas/
+│
+├── 02_materiales_docentes/
+│   ├── apuntes/
+│   ├── presentaciones/
+│   ├── ejercicios/
+│   ├── examenes/
+│   ├── rubricas/
+│   └── guias_de_estudio/
+│
+├── 03_laboratorios_y_practicas/
+│   ├── control/
+│   ├── potencia/
+│   ├── electronica/
+│   ├── programacion/
+│   ├── senales/
+│   └── probabilidad_estadistica/
+│
+├── 04_notebooks_y_codigo/
+│   ├── colab/
+│   ├── python/
+│   ├── matlab_octave/
+│   ├── simulink/
+│   ├── plecs_pscad/
+│   └── otros/
+│
+├── 05_documentos_institucionales/
+│   ├── reglamentos/
+│   ├── lineamientos/
+│   ├── formatos/
+│   └── procedimientos/
+│
+├── 06_repositorio_rag/
+│   ├── publico/
+│   ├── interno_facultad/
+│   ├── restringido/
+│   └── pendientes_de_validacion/
+│
+├── 07_banco_de_prompts/
+│   ├── docencia/
+│   ├── evaluacion/
+│   ├── investigacion/
+│   ├── programacion/
+│   └── tutoria/
+│
+├── 08_asistentes_por_materia/
+│   ├── plantilla_asistente.md
+│   ├── calculo/
+│   ├── probabilidad_estadistica/
+│   ├── circuitos/
+│   ├── control/
+│   ├── potencia/
+│   └── programacion/
+│
+├── 09_validacion_y_curaduria/
+│   ├── checklist_validacion.md
+│   ├── bitacora_cambios.md
+│   ├── responsables.md
+│   └── materiales_rechazados_o_pendientes.md
+│
+└── 10_memoria_procedural/
+    ├── como_agregar_material.md
+    ├── como_validar_material.md
+    ├── como_publicar_material.md
+    ├── como_preparar_documentos_para_rag.md
+    └── roadmap_agentes.md</pre>
+  </section>
+
+  <section id="acceso" class="block warn">
+    <h2>Tres niveles de acceso</h2>
+    <p>La primera competencia institucional es distinguir qué puede ser público, qué debe ser interno y qué debe permanecer restringido.</p>
+    <table>
+      <thead><tr><th>Nivel</th><th>Qué contiene</th><th>Acceso sugerido</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Público</strong></td><td>Programas, guías generales, prompts, ejemplos sin datos sensibles, documentos abiertos.</td><td>Abierto o compartible externamente.</td></tr>
+        <tr><td><strong>Interno Facultad</strong></td><td>Material docente, prácticas, rúbricas, notebooks, documentos de trabajo.</td><td>Profesores, colaboradores y equipos autorizados.</td></tr>
+        <tr><td><strong>Restringido</strong></td><td>Evaluaciones, datos estudiantiles, documentos sensibles, información no anonimizada.</td><td>Solo responsables autorizados.</td></tr>
+      </tbody>
+    </table>
+    <div class="phrase">No todo lo que puede alimentar a una IA debe subirse a una IA.</div>
+  </section>
+
+  <section id="flujo" class="block">
+    <h2>Flujo de recepción y validación</h2>
+    <p>En el Día 1 este flujo puede ser manual. Más adelante puede convertirse en un plugin, formulario, script o agente asistido por IA.</p>
+    <div class="timeline">
+      <div class="step"><div class="num">1</div><div><h3>Profesor aporta material</h3><p>El archivo se entrega en una carpeta de recepción o formulario.</p></div></div>
+      <div class="step"><div class="num">2</div><div><h3>Clasificación inicial</h3><p>Se identifica área, materia, tipo de documento y posible nivel de acceso.</p></div></div>
+      <div class="step"><div class="num">3</div><div><h3>Validación mínima</h3><p>Se revisa autoría, fecha, formato, datos personales, utilidad y restricciones.</p></div></div>
+      <div class="step"><div class="num">4</div><div><h3>Asignación de metadatos</h3><p>Se llena una ficha breve para que el documento sea rastreable y reutilizable.</p></div></div>
+      <div class="step"><div class="num">5</div><div><h3>Ubicación definitiva</h3><p>El material se mueve al folder correcto y se registra en bitácora.</p></div></div>
+      <div class="step"><div class="num">6</div><div><h3>Preparación para uso</h3><p>Puede usarse en docencia, repositorio, RAG, asistente por materia o agente futuro.</p></div></div>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <h2>Checklist mínimo de validación</h2>
+    <table>
+      <thead><tr><th>Pregunta</th><th>Sí / No / Revisión</th></tr></thead>
+      <tbody>
+        <tr><td>¿Tiene autor o responsable identificado?</td><td></td></tr>
+        <tr><td>¿Pertenece a una materia o área clara?</td><td></td></tr>
+        <tr><td>¿Tiene fecha o versión?</td><td></td></tr>
+        <tr><td>¿Puede compartirse públicamente?</td><td></td></tr>
+        <tr><td>¿Contiene datos personales?</td><td></td></tr>
+        <tr><td>¿Requiere anonimización?</td><td></td></tr>
+        <tr><td>¿Está en formato usable: PDF, DOCX, MD, HTML, IPYNB, CSV?</td><td></td></tr>
+        <tr><td>¿Tiene valor para docencia, RAG, agente o consulta institucional?</td><td></td></tr>
+        <tr><td>¿Debe ir a público, interno o restringido?</td><td></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="metadatos" class="block">
+    <h2>Metadatos mínimos</h2>
+    <p>Para que más adelante pueda haber RAG o agentes, los documentos necesitan metadatos. Esta ficha puede acompañar cada material recibido.</p>
+<pre>titulo: "Guía de práctica de laboratorio 1"
+autor_responsable: "Nombre del profesor"
+area: "Control automático"
+materia: "Sistemas de control"
+tipo_material: "guia_laboratorio"
+nivel_acceso: "interno_facultad"
+fecha: "2026-07-13"
+version: "v1"
+descripcion: "Guía introductoria para práctica de respuesta temporal"
+uso_sugerido: "docencia / RAG / asistente de materia"
+contiene_datos_personales: "no"
+estado_validacion: "pendiente / validado / requiere_revision"</pre>
+  </section>
+
+  <section id="actividad" class="block warn">
+    <h2>Hands-on concreto del Día 1</h2>
+    <p class="lead">Actividad: <strong>Diseño de la memoria académica inicial</strong></p>
+    <div class="grid-2">
+      <article class="card"><div class="icon">👥</div><h3>Paso 1 — Equipos</h3><p>Formar equipos por afinidad o mezclados: eléctrica, electrónica, computación, ciencias básicas, laboratorios o gestión académica.</p></article>
+      <article class="card blue"><div class="icon">🔎</div><h3>Paso 2 — Inventario rápido</h3><p>Identificar qué materiales existen, dónde están, en qué formatos, quién los controla y qué podría compartirse.</p></article>
+      <article class="card orange"><div class="icon">🗂️</div><h3>Paso 3 — Diseñar folders</h3><p>Cada equipo propone una estructura de carpetas para su área, curso, laboratorio o proyecto.</p></article>
+      <article class="card purple"><div class="icon">🔐</div><h3>Paso 4 — Reglas de acceso</h3><p>Clasificar materiales como públicos, internos, restringidos o no compartibles.</p></article>
+      <article class="card"><div class="icon">🧭</div><h3>Paso 5 — Procedimiento</h3><p>Escribir un mini-procedimiento para agregar, validar, publicar y preparar materiales para IA.</p></article>
+      <article class="card blue"><div class="icon">📣</div><h3>Paso 6 — Puesta en común</h3><p>Cada equipo comparte una fortaleza, una brecha y una acción concreta para el próximo año.</p></article>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Ejemplo de estructura por área</h2>
+<pre>control_automatico/
+├── programas/
+├── apuntes/
+├── practicas/
+├── simulaciones/
+├── notebooks/
+├── examenes_restringidos/
+├── datasets/
+├── prompts/
+└── asistente_control/</pre>
+  </section>
+
+  <section class="block alt">
+    <h2>Mini-procedimiento esperado</h2>
+<pre>1. Subir el archivo a carpeta pendientes_de_validacion.
+2. Llenar ficha de metadatos.
+3. Marcar nivel de acceso.
+4. Revisar si contiene datos personales.
+5. Validar formato y legibilidad.
+6. Mover a carpeta definitiva.
+7. Registrar en bitácora.</pre>
+  </section>
+
+  <section id="producto" class="block deep">
+    <h2>Producto del Día 1</h2>
+    <p class="lead">Al final del día debemos tener un primer documento colectivo:</p>
+    <div class="phrase">Memoria procedural inicial para infraestructura IA de la Facultad</div>
+    <p>Con secciones mínimas:</p>
+    <ol>
+      <li>Propósito.</li>
+      <li>Estructura de folders.</li>
+      <li>Niveles de acceso.</li>
+      <li>Tipos de materiales.</li>
+      <li>Reglas de nombrado.</li>
+      <li>Metadatos mínimos.</li>
+      <li>Flujo de recepción.</li>
+      <li>Checklist de validación.</li>
+      <li>Ideas para futuros agentes.</li>
+      <li>Primeras acciones de seguimiento.</li>
+    </ol>
+  </section>
+
+  <section class="block warn">
+    <h2>Cómo conecta con agentes más adelante</h2>
+    <p>Este ejercicio deja sembrada una idea importante: un agente no tiene que empezar siendo autónomo. Primero puede ser un procedimiento claro; después puede ser automatizado parcialmente; finalmente puede ser asistido por IA.</p>
+    <table>
+      <thead><tr><th>Etapa</th><th>Forma del agente</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td>Hoy</td><td>Agente no IA</td><td>Responsable humano + checklist + carpeta de recepción.</td></tr>
+        <tr><td>Próxima etapa</td><td>Agente asistido por IA</td><td>IA que revisa metadatos, detecta datos personales, sugiere clasificación y genera resumen.</td></tr>
+        <tr><td>Etapa avanzada</td><td>Agente conectado</td><td>Agente conectado a Drive, GitHub o LMS que recibe, valida, etiqueta, resume, versiona y prepara documentos para RAG.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="footer-card">
+    <h2>Frase de cierre</h2>
+    <p><strong>La memoria procedural de una institución es el primer agente de su inteligencia colectiva.</strong></p>
+    <p>Hoy no vamos a construir todavía un gran sistema de IA. Vamos a diseñar el suelo sobre el que ese sistema podría existir.</p>
+  </section>
+</main>
+
+<footer>
+  Curso: Introducción a la IA para Profesores Universitarios · Hands-on Día 1 · Memoria académica para IA
+</footer>
+</body>
+</html>

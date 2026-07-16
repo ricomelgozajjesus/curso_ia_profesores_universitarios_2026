@@ -1,0 +1,13 @@
+{
+  "proyecto": "FIE-IA",
+  "modulo": "ExamGen Cálculo I",
+  "demo": "ejecucion completa con memoria sintética",
+  "archivos": [
+    "demo_01_tabla_especificaciones.md",
+    "demo_02_examen_propuesto.md",
+    "demo_03_solucion_resumida.md",
+    "demo_04_rubrica.md",
+    "demo_05_revision_docente.md"
+  ],
+  "principio": "La IA propone; el profesor valida."
+}

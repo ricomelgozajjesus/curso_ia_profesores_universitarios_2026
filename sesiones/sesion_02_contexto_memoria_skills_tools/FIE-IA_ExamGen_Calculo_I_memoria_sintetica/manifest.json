@@ -1,0 +1,8 @@
+{
+  "proyecto": "FIE-IA",
+  "modulo": "ExamGen Cálculo I",
+  "version": "v0.1",
+  "descripcion": "Memoria sintética para generador responsable de exámenes de Cálculo I",
+  "uso": "Demostración para Sesión 2: Tipos de memoria en IA",
+  "principio": "La IA propone; el profesor valida."
+}

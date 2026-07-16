@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Libreto | Presentación del Curso de IA</title>
+  <style>
+    :root {
+      --green-dark: #1b5e20;
+      --green: #2e7d32;
+      --green-soft: #dcedc8;
+      --green-pale: #f1f8e9;
+      --blue: #0d47a1;
+      --blue-soft: #e3f2fd;
+      --orange: #ef6c00;
+      --orange-soft: #fff3e0;
+      --purple: #6a1b9a;
+      --purple-soft: #f3e5f5;
+      --ink: #263238;
+      --muted: #546e7a;
+      --paper: #ffffff;
+      --shadow: 0 14px 36px rgba(0,0,0,.14);
+      --font-main: "Segoe UI", Roboto, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: linear-gradient(135deg, #f1f8e9 0%, #e3f2fd 55%, #fff3e0 100%);
+      font-family: var(--font-main);
+      line-height: 1.7;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--green-dark), var(--green));
+      color: white;
+      padding: 64px 28px 86px;
+      text-align: center;
+    }
+
+    header .tag {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.18);
+      border: 1px solid rgba(255,255,255,.35);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: .9rem;
+      margin-bottom: 18px;
+    }
+
+    header h1 {
+      margin: 0 auto 16px;
+      max-width: 1080px;
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 5vw, 4.4rem);
+      line-height: 1.05;
+    }
+
+    header p {
+      max-width: 940px;
+      margin: 0 auto;
+      font-size: clamp(1.08rem, 2vw, 1.32rem);
+      opacity: .96;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    .meta {
+      margin: -50px auto 34px;
+      background: var(--paper);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      border-top: 8px solid var(--orange);
+      padding: 26px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .meta div {
+      background: var(--green-pale);
+      border-radius: 18px;
+      padding: 16px;
+      min-height: 96px;
+    }
+
+    .meta strong {
+      display: block;
+      color: var(--green-dark);
+      text-transform: uppercase;
+      letter-spacing: .055em;
+      font-size: .82rem;
+      margin-bottom: 6px;
+    }
+
+    .meta span {
+      display: block;
+      font-weight: 700;
+      font-size: 1.06rem;
+      line-height: 1.35;
+    }
+
+    .display-note {
+      background: #263238;
+      color: white;
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+      border-left: 9px solid #81c784;
+    }
+
+    .display-note h2 {
+      color: #dcedc8;
+      margin-top: 0;
+    }
+
+    nav {
+      background: rgba(255,255,255,.92);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.08);
+      margin-bottom: 30px;
+    }
+
+    nav h2 { margin-top: 0; }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .nav-grid a {
+      display: block;
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--blue-soft);
+      border-radius: 16px;
+      padding: 13px;
+      font-weight: 700;
+    }
+
+    section.block {
+      background: rgba(255,255,255,.94);
+      border-radius: 28px;
+      padding: 34px;
+      box-shadow: 0 8px 26px rgba(0,0,0,.08);
+      margin: 28px 0;
+      border-left: 9px solid var(--green);
+    }
+
+    section.block.alt { border-left-color: var(--blue); }
+
+    section.block.warn {
+      border-left-color: var(--orange);
+      background: linear-gradient(180deg, #ffffff, #fff8e1);
+    }
+
+    section.block.deep {
+      background: linear-gradient(135deg, #263238, #37474f);
+      color: white;
+      border-left-color: #81c784;
+    }
+
+    .time {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--orange-soft);
+      color: var(--orange);
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: .03em;
+    }
+
+    section.block.deep .time {
+      background: rgba(255,255,255,.16);
+      color: #ffe0b2;
+      border: 1px solid rgba(255,255,255,.18);
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3vw, 2.45rem);
+      line-height: 1.1;
+      margin: 0 0 18px;
+      color: var(--ink);
+    }
+
+    section.block.deep h2 { color: #dcedc8; }
+
+    .script { font-size: clamp(1.16rem, 1.55vw, 1.38rem); }
+
+    .script p { margin: 0 0 18px; }
+
+    .phrase {
+      margin: 24px 0;
+      padding: 24px 28px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, var(--purple-soft), var(--blue-soft));
+      border-left: 8px solid var(--purple);
+      font-family: var(--font-serif);
+      font-size: clamp(1.32rem, 2vw, 1.75rem);
+      line-height: 1.45;
+    }
+
+    section.block.deep .phrase {
+      background: rgba(255,255,255,.12);
+      border-left-color: #dcedc8;
+      color: white;
+    }
+
+    ul { margin-top: 10px; padding-left: 1.4rem; }
+    li { margin: 7px 0; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-top: 18px;
+    }
+
+    .mini-card {
+      background: white;
+      color: var(--ink);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 7px 20px rgba(0,0,0,.07);
+    }
+
+    .mini-card h3 {
+      margin-top: 0;
+      color: var(--green-dark);
+      font-size: 1.3rem;
+    }
+
+    .footer-card {
+      text-align: center;
+      background: white;
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+      margin-top: 36px;
+    }
+
+    .footer-card h2 { color: var(--green-dark); }
+
+    .footer-card p {
+      font-size: 1.2rem;
+      margin-bottom: 0;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 32px 20px;
+      font-size: .95rem;
+    }
+
+    @media (max-width: 980px) {
+      .meta, .nav-grid, .two-col { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: white; }
+      header, .display-note, section.block.deep {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      nav { display: none; }
+      section.block, .meta, .display-note, .mini-card, .footer-card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="tag">Libreto · Presentación inicial</div>
+    <h1>Introducción a la IA para Profesores Universitarios</h1>
+    <p>Guion de apertura para una audiencia técnica, crítica y universitaria.</p>
+  </header>
+
+  <main>
+    <section class="meta">
+      <div><strong>Curso</strong><span>Introducción a la IA para Profesores Universitarios</span></div>
+      <div><strong>Fechas</strong><span>13 al 17 de julio de 2026</span></div>
+      <div><strong>Horario</strong><span>8:00 a 11:00 a.m.</span></div>
+      <div><strong>Duración del libreto</strong><span>10 minutos</span></div>
+    </section>
+
+    <section class="display-note">
+      <h2>Uso sugerido en display auxiliar</h2>
+      <p>Este documento está pensado para mantenerse visible en un monitor adicional durante la presentación. Cada bloque marca el tiempo aproximado, la intención pedagógica y el texto que puede decirse casi de manera literal.</p>
+    </section>
+
+    <nav>
+      <h2>Mapa rápido del libreto</h2>
+      <div class="nav-grid">
+        <a href="#bloque-0">0:00<br>Saludo</a>
+        <a href="#bloque-1">1:00<br>Escepticismo</a>
+        <a href="#bloque-2">2:30<br>Facultad</a>
+        <a href="#bloque-3">3:40<br>Tesis</a>
+        <a href="#bloque-4">5:00<br>Profundidad</a>
+        <a href="#bloque-5">6:20<br>Pensamiento crítico</a>
+        <a href="#bloque-6">7:30<br>Semana</a>
+        <a href="#bloque-7">8:40<br>Invitación</a>
+        <a href="#bloque-8">9:30<br>Cierre</a>
+        <a href="#tesis-corta">Tesis<br>de memoria</a>
+      </div>
+    </nav>
+
+    <section id="bloque-0" class="block">
+      <div class="time">0:00–1:00</div>
+      <h2>Saludo y reconocimiento del contexto</h2>
+      <div class="script">
+        <p>Buenos días a todas y todos.</p>
+        <p>Antes de iniciar, quiero agradecerles sinceramente que estén aquí. Sé que todos tenemos muchas responsabilidades académicas, clases, proyectos, estudiantes, trámites, investigación, y que dedicar una semana a un curso como este no es algo menor.</p>
+        <p>Este curso se llama <strong>Introducción a la IA para Profesores Universitarios</strong>, pero quiero aclarar desde el principio algo importante: no venimos solamente a aprender a usar un chatbot. No venimos a hacer una colección de trucos para pedirle cosas a ChatGPT. Eso puede ser útil, desde luego, pero sería quedarnos en la superficie.</p>
+        <p>La intención de este curso es más profunda: queremos entender qué está ocurriendo con la inteligencia artificial generativa, qué lugar puede ocupar en la universidad, y cómo podemos aproximarnos a ella desde nuestra propia identidad como profesores de ingeniería.</p>
+      </div>
+    </section>
+
+    <section id="bloque-1" class="block alt">
+      <div class="time">1:00–2:30</div>
+      <h2>Reconocer el escepticismo sin confrontarlo</h2>
+      <div class="script">
+        <p>También quiero reconocer algo con mucha honestidad.</p>
+        <p>La inteligencia artificial genera entusiasmo, pero también genera dudas. Y me parece muy sano que así sea. En una Facultad de Ingeniería no deberíamos aceptar ninguna tecnología solo porque está de moda. Una actitud crítica es necesaria.</p>
+        <p>Algunos pueden preguntarse:</p>
+        <ul>
+          <li>¿Esto realmente tiene profundidad técnica?</li>
+          <li>¿No será solo una moda comercial?</li>
+          <li>¿No corresponde más bien al área de computación?</li>
+          <li>¿Qué tiene que ver esto con eléctrica, electrónica, control, señales, potencia, probabilidad, sistemas o docencia universitaria?</li>
+        </ul>
+        <p>Son preguntas legítimas.</p>
+        <p>Pero precisamente por eso este curso es importante. Porque si dejamos la IA solamente como asunto de especialistas en computación, corremos el riesgo de no comprender cómo esta tecnología va a atravesar todas las áreas: la enseñanza, el análisis de datos, la simulación, la escritura técnica, la programación, la documentación, la investigación, la tutoría, la evaluación y el diseño de sistemas.</p>
+        <p>La IA no sustituye nuestras disciplinas. Pero sí empieza a modificar la forma en que trabajamos dentro de ellas.</p>
+      </div>
+    </section>
+
+    <section id="bloque-2" class="block">
+      <div class="time">2:30–3:40</div>
+      <h2>Situar la IA en la Facultad de Ingeniería Eléctrica</h2>
+      <div class="script">
+        <p>Nuestra Facultad tiene una riqueza particular: aloja áreas de <strong>ingeniería eléctrica, electrónica y computación</strong>. Esa convivencia no siempre es sencilla, pero es una enorme oportunidad.</p>
+        <p>La inteligencia artificial generativa no debe verse como propiedad exclusiva de una de esas áreas. En realidad, toca conceptos que nos son muy familiares:</p>
+        <ul>
+          <li>modelos, señales, datos, sistemas dinámicos, estimación, control, optimización e incertidumbre;</li>
+          <li>memoria, retroalimentación, representación, simulación y toma de decisiones.</li>
+        </ul>
+        <p>Cuando hablamos de un modelo de lenguaje, también estamos hablando de una arquitectura que transforma entradas en salidas. Cuando hablamos de atención en transformers, hablamos de relaciones entre componentes de una secuencia. Cuando hablamos de agentes, hablamos de sistemas que observan, deciden, usan herramientas y ejecutan acciones bajo ciertas restricciones.</p>
+        <p>Es decir: hay mucho terreno común con la cultura técnica de esta Facultad.</p>
+      </div>
+    </section>
+
+    <section id="bloque-3" class="block deep">
+      <div class="time">3:40–5:00</div>
+      <h2>Tesis general del curso</h2>
+      <div class="script">
+        <p>La tesis general del curso es esta:</p>
+        <div class="phrase">La inteligencia artificial no debe entenderse solamente como una aplicación que responde preguntas, sino como una nueva infraestructura cognitiva compuesta por modelos, contexto, memoria, herramientas, documentos, habilidades y agentes.</div>
+        <p>Por eso queremos ir más allá del chatbot.</p>
+        <p>Un chatbot responde.<br>Pero un sistema RAG consulta documentos.<br>Un agente planea y usa herramientas.<br>Un sistema conectado mediante MCP puede interactuar con datos, archivos, plataformas y servicios externos.<br>Y un profesor universitario que entiende estas capas puede diseñar mejores entornos de aprendizaje, investigación y trabajo académico.</p>
+        <p>En otras palabras: no queremos formar usuarios pasivos de IA. Queremos formar profesores capaces de comprender, evaluar, adaptar y diseñar con IA.</p>
+      </div>
+    </section>
+
+    <section id="bloque-4" class="block warn">
+      <div class="time">5:00–6:20</div>
+      <h2>Combatir la adopción superficial</h2>
+      <div class="script">
+        <p>Hay un riesgo muy grande para nuestras universidades, especialmente en países en desarrollo: adoptar la IA de manera superficial.</p>
+        <p>Usarla solo para redactar correos, resumir textos o generar respuestas rápidas puede ser útil, pero no basta. Si nos quedamos ahí, seremos consumidores de aplicaciones diseñadas por otros.</p>
+        <p>La apropiación profunda empieza cuando preguntamos:</p>
+        <ul>
+          <li>¿Qué es un modelo fundacional?</li>
+          <li>¿Qué es un LLM?</li>
+          <li>¿Qué es un transformer?</li>
+          <li>¿Qué significa contexto?</li>
+          <li>¿Qué significa memoria en IA?</li>
+          <li>¿Qué son las skills?</li>
+          <li>¿Qué son las herramientas?</li>
+          <li>¿Qué es RAG?</li>
+          <li>¿Qué es un agente?</li>
+          <li>¿Qué es MCP?</li>
+          <li>¿Cómo se conectan estos componentes con la docencia y la investigación?</li>
+        </ul>
+        <p>Estas preguntas no son únicamente de computación. Son preguntas universitarias. Son preguntas sobre cómo se organiza el conocimiento en esta nueva etapa tecnológica.</p>
+      </div>
+    </section>
+
+    <section id="bloque-5" class="block alt">
+      <div class="time">6:20–7:30</div>
+      <h2>Pensamiento crítico en tiempos de IA</h2>
+      <div class="script">
+        <p>También debemos dejar claro algo: este curso no promueve una adopción ingenua de la IA.</p>
+        <p>La IA puede equivocarse. Puede inventar respuestas. Puede reforzar sesgos. Puede producir textos convincentes pero falsos. Puede fomentar dependencia si se usa mal. Puede empobrecer el aprendizaje si se convierte en atajo.</p>
+        <p>Por eso, el pensamiento crítico no desaparece. Al contrario, se vuelve más importante.</p>
+        <p>En tiempos de IA, pensar críticamente significa saber formular preguntas, construir contexto, verificar fuentes, detectar supuestos, comparar alternativas y decidir qué no debe delegarse.</p>
+        <div class="phrase">El problema no es que los estudiantes usen IA. El problema es diseñar actividades donde usar IA sin criterio no sea suficiente.</div>
+        <p>Ese será uno de los hilos pedagógicos del curso.</p>
+      </div>
+    </section>
+
+    <section id="bloque-6" class="block">
+      <div class="time">7:30–8:40</div>
+      <h2>Qué haremos durante la semana</h2>
+      <div class="script">
+        <p>Durante esta semana vamos a recorrer cinco sesiones.</p>
+        <p>En la primera sesión partiremos de una idea matemática familiar: la función. Veremos cómo la noción de transformación nos permite construir una ruta hacia redes neuronales, transformers y grandes modelos de lenguaje.</p>
+        <p>Después hablaremos de contexto, memoria, skills y herramientas. Es decir, de los componentes que hacen que un sistema de IA sea más que una caja de texto.</p>
+        <p>Luego entraremos a RAG: cómo una IA puede trabajar con documentos propios, programas de curso, reglamentos, apuntes, artículos o materiales institucionales.</p>
+        <p>Más adelante hablaremos de agentes: sistemas que no solo responden, sino que planean, llaman herramientas y siguen flujos de trabajo.</p>
+        <p>Finalmente, discutiremos MCP y sistemas conectados: una visión más amplia de cómo la IA puede integrarse con herramientas, datos y plataformas académicas.</p>
+        <p>El curso no pretende agotar estos temas. Pretende abrir una puerta seria.</p>
+      </div>
+    </section>
+
+    <section id="bloque-7" class="block alt">
+      <div class="time">8:40–9:30</div>
+      <h2>Invitación al grupo</h2>
+      <div class="script">
+        <p>Les pido que durante el curso mantengamos dos actitudes al mismo tiempo.</p>
+        <div class="two-col">
+          <div class="mini-card">
+            <h3>Apertura</h3>
+            <p>Permitámonos explorar. Permitámonos preguntar qué podríamos hacer con estas tecnologías en nuestras materias, laboratorios, proyectos, documentos y procesos académicos.</p>
+          </div>
+          <div class="mini-card">
+            <h3>Rigor</h3>
+            <p>No aceptemos respuestas solo porque suenan bien. No confundamos facilidad con verdad. No deleguemos nuestro juicio como profesores.</p>
+          </div>
+        </div>
+        <div class="phrase">Apertura sin ingenuidad.<br>Rigor sin cerrazón.</div>
+        <p>Ese equilibrio es, creo yo, la actitud universitaria correcta frente a la IA.</p>
+      </div>
+    </section>
+
+    <section id="bloque-8" class="block deep">
+      <div class="time">9:30–10:00</div>
+      <h2>Cierre de la presentación</h2>
+      <div class="script">
+        <p>Quisiera cerrar esta presentación inicial con una idea.</p>
+        <div class="phrase">La universidad no debe competir contra la inteligencia artificial en tareas mecánicas. La universidad debe formar personas capaces de dirigir, evaluar, corregir, contextualizar y superar lo que la IA produce.</div>
+        <p>Ese es el reto.</p>
+        <p>Y para lograrlo, primero tenemos que entender la IA más allá de la superficie.</p>
+        <p><strong>Bienvenidas y bienvenidos al curso.</strong></p>
+        <p><strong>Empecemos.</strong></p>
+      </div>
+    </section>
+
+    <section id="tesis-corta" class="footer-card">
+      <h2>Tesis corta para decir de memoria</h2>
+      <p><strong>Este curso no trata de aprender trucos para usar chatbots.</strong> Trata de comprender la IA como una nueva arquitectura de trabajo intelectual: modelos, contexto, memoria, documentos, herramientas, agentes y sistemas conectados.</p>
+    </section>
+  </main>
+
+  <footer>
+    Curso: Introducción a la IA para Profesores Universitarios · Libreto de presentación inicial · 10 minutos
+  </footer>
+</body>
+</html>

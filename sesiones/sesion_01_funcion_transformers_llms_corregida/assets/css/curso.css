@@ -1,0 +1,92 @@
+
+:root{
+  --green-dark:#1b5e20; --green:#2e7d32; --green-soft:#dcedc8;
+  --blue:#0d47a1; --blue-soft:#e3f2fd;
+  --orange:#ef6c00; --orange-soft:#fff3e0;
+  --purple:#6a1b9a; --purple-soft:#f3e5f5;
+  --ink:#263238; --muted:#546e7a; --line:#e0e0e0; --paper:#ffffff;
+  --shadow:0 12px 30px rgba(0,0,0,.12);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:"Segoe UI",Roboto,Arial,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(135deg,#f1f8e9,#e3f2fd,#fff3e0);
+  line-height:1.65;
+}
+.hero{
+  background:linear-gradient(135deg,var(--green-dark),var(--green));
+  color:white;
+  padding:62px 24px 78px;
+  text-align:center;
+}
+.hero .tag{
+  display:inline-block; padding:8px 18px; border-radius:999px;
+  background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.35);
+  letter-spacing:.07em; text-transform:uppercase; font-size:.9rem; margin-bottom:18px;
+}
+.hero h1{
+  font-family:Georgia,"Times New Roman",serif;
+  margin:0 auto 16px; max-width:1050px;
+  font-size:clamp(2.1rem,5vw,4.2rem); line-height:1.05;
+}
+.hero p{max-width:900px;margin:0 auto;font-size:1.18rem;opacity:.96}
+main{max-width:1160px;margin:0 auto;padding:0 22px 70px}
+.meta{
+  margin:-48px auto 32px;
+  background:var(--paper); border-radius:26px; box-shadow:var(--shadow);
+  padding:26px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px;
+  border-top:7px solid var(--orange);
+}
+.meta div{background:#eceff1;border-radius:18px;padding:15px}
+.meta strong{display:block;color:var(--green-dark);text-transform:uppercase;letter-spacing:.05em;font-size:.85rem}
+.meta span{font-weight:700}
+section.card, .callout, .quote{
+  background:rgba(255,255,255,.92); border-radius:24px; padding:30px;
+  box-shadow:0 8px 24px rgba(0,0,0,.08); margin:26px 0;
+}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:2rem;margin:0 0 14px;color:var(--ink)}
+h3{margin:0 0 8px;color:var(--green-dark);font-size:1.28rem}
+.callout{border-left:9px solid var(--green)}
+section.card.dark,
+.card.dark{
+  color:white;
+  background:linear-gradient(135deg,#263238,#37474f);
+  border-left:9px solid #81c784;
+}
+section.card.dark h2,
+.card.dark h2{color:#dcedc8}
+section.card.dark p,
+.card.dark p{color:white}
+section.card.dark strong,
+.card.dark strong{color:#ffffff}
+.quote{
+  font-family:Georgia,"Times New Roman",serif;font-size:1.28rem;
+  background:linear-gradient(135deg,var(--purple-soft),var(--blue-soft));
+  border-left:8px solid var(--purple);
+}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.tile{background:#fff;border:1px solid rgba(0,0,0,.05);border-radius:22px;padding:22px;box-shadow:0 6px 18px rgba(0,0,0,.07)}
+.icon{width:48px;height:48px;border-radius:15px;background:var(--green-soft);display:grid;place-items:center;font-size:1.45rem;margin-bottom:12px}
+.tile.blue h3{color:var(--blue)} .tile.blue .icon{background:var(--blue-soft)}
+.tile.orange h3{color:var(--orange)} .tile.orange .icon{background:var(--orange-soft)}
+.tile.purple h3{color:var(--purple)} .tile.purple .icon{background:var(--purple-soft)}
+.formula{
+  background:#0f2027;color:white;border-radius:18px;padding:20px;text-align:center;
+  font-family:"Cambria Math","Times New Roman",serif;font-size:1.45rem;margin:18px 0;overflow-x:auto;
+}
+.flow{display:grid;gap:12px;margin-top:16px}
+.step{display:grid;grid-template-columns:54px 1fr;gap:16px;background:#fff;border-radius:20px;padding:18px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.num{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:white;font-weight:800}
+.step p{margin:0;color:var(--muted)}
+table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:16px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.06);margin-top:16px}
+th{background:var(--green-dark);color:white;text-align:left;padding:13px}
+td{border-bottom:1px solid var(--line);padding:13px;vertical-align:top}
+tr:last-child td{border-bottom:none}
+footer{text-align:center;color:var(--muted);padding:32px 20px}
+@media(max-width:900px){.meta,.grid{grid-template-columns:1fr}}
+@media print{
+  body{background:white}.hero,.card.dark,.formula,th{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  section.card,.callout,.quote,.meta,.tile,.step{box-shadow:none;border:1px solid #ddd}
+}

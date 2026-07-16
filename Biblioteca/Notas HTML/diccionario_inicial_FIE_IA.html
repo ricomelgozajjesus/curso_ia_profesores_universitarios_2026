@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diccionario inicial · FIE-IA</title>
+<style>
+:root{--green:#2e7d32;--green-dark:#1b5e20;--green-soft:#81c784;--pale:#dcedc8;--paper:#fffdf6;--ink:#263238;--muted:#607d8b;--line:#d8dfd3;--gold:#9b6b16}
+*{box-sizing:border-box} html,body{margin:0;min-height:100%}
+body{font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:radial-gradient(circle at 12% 8%,#eef8e8 0,transparent 28%),radial-gradient(circle at 90% 5%,#f5f0dc 0,transparent 26%),#eef3ea;padding:28px}
+.book{max-width:1180px;margin:0 auto;background:var(--paper);border:1px solid #e2decf;border-radius:18px;box-shadow:0 16px 42px rgba(0,0,0,.14);overflow:hidden}
+.cover{padding:34px 42px 24px;background:linear-gradient(135deg,#f9fff4,#fffdf6 55%,#f5f0dc);border-bottom:4px solid var(--pale)}
+.kicker{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;text-transform:uppercase;letter-spacing:.16em;color:var(--green);font-weight:800;font-size:.78rem}
+h1{margin:.35rem 0 .5rem;color:var(--green-dark);font-size:clamp(2.2rem,5vw,4.2rem);line-height:.95}
+.subtitle{max-width:850px;color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:1.05rem;line-height:1.45}
+.rule{margin-top:18px;padding:13px 16px;border-left:6px solid var(--green);background:#f1f8ee;border-radius:10px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.45}
+.toolbar{position:sticky;top:0;z-index:10;background:#fffdf6ee;backdrop-filter:blur(8px);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 18px;border-bottom:1px solid var(--line)}
+.toolbar .label{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:.9rem;color:var(--muted)}
+.buttons{display:flex;gap:8px;flex-wrap:wrap}
+button{border:1px solid #c9d8c3;background:#fff;color:var(--green-dark);border-radius:999px;padding:7px 11px;font-weight:700;cursor:pointer}
+button:hover{background:#eef8eb}
+.content{padding:28px 42px 38px}
+.columns{column-count:2;column-gap:42px;column-rule:1px solid var(--line)}
+.entry{break-inside:avoid;margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid #ece8d9}
+.term{color:var(--green-dark);font-size:1.28rem;font-weight:700;letter-spacing:.01em}
+.term::first-letter{color:var(--gold);font-size:1.45em}
+.type{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;background:var(--pale);color:var(--green-dark);font-size:.72rem;font-weight:800;vertical-align:middle}
+.definition{margin:.38rem 0 .45rem;line-height:1.47;font-size:1.02rem}
+.note{margin:0;color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:.9rem;line-height:1.4}
+.note strong{color:var(--green-dark)}
+.footer{margin-top:28px;border-radius:15px;padding:18px 20px;background:linear-gradient(135deg,var(--green-dark),var(--green));color:white;font-size:1.16rem;line-height:1.45}
+.footer strong{color:#fff6c7}
+.prompt{margin-top:18px;padding:16px 18px;background:#fff8e1;border-left:6px solid var(--gold);border-radius:12px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.45}
+@media(max-width:850px){body{padding:0}.book{border-radius:0}.cover,.content{padding:24px 22px}.columns{column-count:1}.toolbar{position:relative}}
+@media print{body{background:white;padding:0}.book{box-shadow:none;border:0}.toolbar{display:none}.columns{column-count:2}}
+</style>
+</head>
+<body>
+<article class="book">
+<header class="cover">
+<div class="kicker">FIE-IA · Primera sesión · Diccionario común</div>
+<h1>Palabras para pensar juntos</h1>
+<div class="subtitle">Este diccionario no pretende cerrar los conceptos. Pretende abrir una conversación: acordar un vocabulario mínimo para hablar de IA, docencia, memoria, aprendizaje, conocimiento, agentes y sistemas inteligentes.</div>
+<div class="rule"><strong>Regla de trabajo:</strong> las definiciones son provisionales, revisables y útiles. Si una definición mejora nuestra capacidad de observar, actuar y aprender, entonces ya está trabajando.</div>
+</header>
+<div class="toolbar"><div class="label">Formato libro · doble columna</div><div class="buttons"><button onclick="changeFont(-1)">A−</button><button onclick="changeFont(1)">A+</button><button onclick="window.print()">Imprimir</button></div></div>
+<main class="content" id="content">
+<section class="columns">
+<div class="entry"><div class="term">Dato <span class="type">base</span></div>
+<p class="definition">Registro o señal todavía no interpretada. Puede ser un número, una palabra, una marca, una medición, una imagen o una respuesta.</p><p class="note"><strong>Clave:</strong> El dato por sí solo no explica; necesita contexto.</p></div>
+<div class="entry"><div class="term">Información <span class="type">organización</span></div>
+<p class="definition">Datos organizados con significado dentro de un contexto. Permite distinguir, comparar, resumir o decidir algo.</p><p class="note"><strong>Clave:</strong> Una lista de calificaciones se vuelve información cuando se ordena por estudiante, tarea, fecha y criterio.</p></div>
+<div class="entry"><div class="term">Conocimiento <span class="type">acción</span></div>
+<p class="definition">Capacidad organizada para interpretar una situación y actuar adecuadamente en un dominio. No es solo acumulación de información.</p><p class="note"><strong>Clave:</strong> Conocer implica poder orientarse en un mundo.</p></div>
+<div class="entry"><div class="term">Conocer <span class="type">vivir</span></div>
+<p class="definition">Vivir efectivamente en un dominio de acción, distinción y relación. Se muestra en la forma en que una persona se mueve, decide y responde.</p><p class="note"><strong>Clave:</strong> ¿Qué puede hacer alguien ahora que antes no podía hacer?</p></div>
+<div class="entry"><div class="term">Aprender <span class="type">transformación</span></div>
+<p class="definition">Transformarse: cambiar una capacidad, una comprensión, una conducta, una forma de interpretar o una manera de actuar.</p><p class="note"><strong>Clave:</strong> Aprender es cambiar la manera de vivir y actuar en un dominio.</p></div>
+<div class="entry"><div class="term">Pensar <span class="type">reflexión</span></div>
+<p class="definition">Operar reflexivamente con lo que sabemos, percibimos, recordamos e imaginamos. Pensar es examinar, relacionar, distinguir, anticipar y reorganizar.</p><p class="note"><strong>Clave:</strong> Aprender cambia la estructura; pensar la usa, la interroga y puede reorganizarla.</p></div>
+<div class="entry"><div class="term">Proceso <span class="type">tiempo</span></div>
+<p class="definition">Secuencia organizada de cambios, operaciones o transformaciones que ocurren en el tiempo y producen un resultado o nuevo estado.</p><p class="note"><strong>Clave:</strong> Un proceso no es una cosa; es una trayectoria.</p></div>
+<div class="entry"><div class="term">Sistema <span class="type">relaciones</span></div>
+<p class="definition">Conjunto de elementos relacionados cuya organización produce comportamientos que no se explican por cada parte aislada.</p><p class="note"><strong>Clave:</strong> Profesor, estudiantes, tareas, memoria, lenguaje, herramientas y criterios forman un sistema docente.</p></div>
+<div class="entry"><div class="term">Inteligencia <span class="type">orientación</span></div>
+<p class="definition">Capacidad de orientarse en situaciones variables, reconocer relaciones, usar memoria, anticipar consecuencias, elegir acciones y corregir el curso.</p><p class="note"><strong>Clave:</strong> La inteligencia no reside solo en responder; también en observar, recordar, decidir y aprender.</p></div>
+<div class="entry"><div class="term">Capacidad <span class="type">poder hacer</span></div>
+<p class="definition">Posibilidad efectiva de realizar una acción, resolver una clase de problemas o participar competentemente en un dominio.</p><p class="note"><strong>Clave:</strong> ¿Qué nueva acción se vuelve posible?</p></div>
+<div class="entry"><div class="term">Habilidad <span class="type">destreza</span></div>
+<p class="definition">Capacidad ejercida con cierta fluidez, coordinación y práctica. Suele implicar repetición, ajuste y dominio progresivo.</p><p class="note"><strong>Clave:</strong> Una capacidad puede emerger; una habilidad se afina con práctica.</p></div>
+<div class="entry"><div class="term">Método <span class="type">camino</span></div>
+<p class="definition">Forma organizada de proceder para investigar, enseñar, resolver o producir algo. Incluye criterios, propósitos y una lógica de acción.</p><p class="note"><strong>Clave:</strong> El método orienta el procedimiento.</p></div>
+<div class="entry"><div class="term">Procedimiento <span class="type">pasos</span></div>
+<p class="definition">Secuencia explícita de pasos para realizar una tarea. Puede ejecutarse, revisarse, validarse y mejorarse.</p><p class="note"><strong>Clave:</strong> Un procedimiento de revisión puede distinguir errores algebraicos, conceptuales y de comunicación.</p></div>
+<div class="entry"><div class="term">Memoria <span class="type">conservación</span></div>
+<p class="definition">Información conservada, organizada y recuperable. Permite que el pasado influya en una acción presente.</p><p class="note"><strong>Clave:</strong> La memoria conserva puntos; la inteligencia comienza cuando reconocemos trayectorias.</p></div>
+<div class="entry"><div class="term">Contexto <span class="type">lo visible ahora</span></div>
+<p class="definition">Conjunto de información que rodea una pregunta o acción y le da sentido. En IA, es aquello que el modelo puede considerar en un momento dado.</p><p class="note"><strong>Clave:</strong> Más contexto no siempre es mejor; mejor contexto sí puede mejorar la respuesta.</p></div>
+<div class="entry"><div class="term">Ventana de contexto <span class="type">IA</span></div>
+<p class="definition">Espacio limitado de información que un modelo puede atender simultáneamente para producir una respuesta.</p><p class="note"><strong>Clave:</strong> ¿Qué debe entrar, qué debe quedar fuera y por qué?</p></div>
+<div class="entry"><div class="term">RAG <span class="type">recuperación</span></div>
+<p class="definition">Generación aumentada por recuperación. Técnica que busca fragmentos relevantes en una memoria externa y los incorpora al contexto antes de responder.</p><p class="note"><strong>Clave:</strong> RAG no garantiza verdad; recupera evidencia que debe ser validada.</p></div>
+<div class="entry"><div class="term">Modelo fundacional <span class="type">IA</span></div>
+<p class="definition">Modelo entrenado con grandes cantidades de datos y capaz de adaptarse a múltiples tareas mediante instrucciones, ejemplos, herramientas o ajuste adicional.</p><p class="note"><strong>Clave:</strong> Modelos de lenguaje, visión o multimodales.</p></div>
+<div class="entry"><div class="term">LLM <span class="type">lenguaje</span></div>
+<p class="definition">Modelo grande de lenguaje capaz de procesar y generar texto. Produce respuestas condicionadas por instrucciones, contexto y patrones aprendidos.</p><p class="note"><strong>Clave:</strong> Un LLM no es lo mismo que un chatbot; el chatbot es una interfaz o sistema que usa modelos.</p></div>
+<div class="entry"><div class="term">Red neuronal <span class="type">mapeo</span></div>
+<p class="definition">Sistema computacional formado por capas de unidades conectadas que aprenden a transformar entradas en salidas mediante parámetros ajustables.</p><p class="note"><strong>Clave:</strong> Una red aprende mapeos entre espacios de representación.</p></div>
+<div class="entry"><div class="term">Mapeo <span class="type">X → Y</span></div>
+<p class="definition">Transformación de una representación de entrada en una representación de salida. Muchas capacidades de IA pueden verse como mapeos aprendidos.</p><p class="note"><strong>Clave:</strong> Texto → vector, contexto → respuesta, estado → acción, evidencia → diagnóstico.</p></div>
+<div class="entry"><div class="term">Embedding <span class="type">representación</span></div>
+<p class="definition">Representación numérica de un texto, imagen u objeto en un espacio vectorial, útil para comparar semejanzas y recuperar información relacionada.</p><p class="note"><strong>Clave:</strong> Pregunta → vector → documentos cercanos.</p></div>
+<div class="entry"><div class="term">Agente <span class="type">acción</span></div>
+<p class="definition">Sistema capaz de percibir un estado, consultar memoria o herramientas, seguir objetivos, tomar decisiones y ejecutar acciones en un entorno.</p><p class="note"><strong>Clave:</strong> Un chatbot responde; un agente puede actuar dentro de un flujo.</p></div>
+<div class="entry"><div class="term">Herramienta <span class="type">acción externa</span></div>
+<p class="definition">Recurso que un sistema puede usar para extender su capacidad: buscar, calcular, leer archivos, consultar bases de datos o modificar documentos.</p><p class="note"><strong>Clave:</strong> La herramienta no es inteligencia por sí sola; importa cómo se integra al sistema.</p></div>
+<div class="entry"><div class="term">Skill <span class="type">capacidad empaquetada</span></div>
+<p class="definition">Procedimiento o conjunto de instrucciones reutilizables que permiten realizar una tarea con cierta consistencia.</p><p class="note"><strong>Clave:</strong> Una skill para generar exámenes con rúbrica y temas cubiertos.</p></div>
+<div class="entry"><div class="term">Epistemología <span class="type">conocer</span></div>
+<p class="definition">Reflexión sobre cómo conocemos, qué cuenta como conocimiento y cómo distinguimos evidencia, interpretación y creencia.</p><p class="note"><strong>Clave:</strong> ¿Cómo sabemos que sabemos?</p></div>
+<div class="entry"><div class="term">Ontología <span class="type">ser</span></div>
+<p class="definition">Reflexión sobre qué tipos de cosas existen en un dominio y cómo se distinguen: entidades, relaciones, procesos, eventos y categorías.</p><p class="note"><strong>Clave:</strong> En educación: estudiante, tarea, entrega, evidencia, rúbrica, trayectoria.</p></div>
+<div class="entry"><div class="term">Evidencia <span class="type">soporte</span></div>
+<p class="definition">Elemento observable que sostiene una afirmación, evaluación o decisión. Puede ser un paso, una frase, una gráfica, una entrega o una trayectoria.</p><p class="note"><strong>Clave:</strong> Sin evidencia, una recomendación pedagógica es frágil.</p></div>
+<div class="entry"><div class="term">Trayectoria <span class="type">historia</span></div>
+<p class="definition">Secuencia de estados, acciones o evidencias a lo largo del tiempo. Permite observar cambio, persistencia, mejora o deterioro.</p><p class="note"><strong>Clave:</strong> Un estado dice dónde estamos; una trayectoria empieza a decir cómo estamos cambiando.</p></div>
+<div class="entry"><div class="term">Retroalimentación <span class="type">ajuste</span></div>
+<p class="definition">Información que vuelve al sistema para ajustar una acción, comprensión o desempeño. En educación, debe orientar el siguiente paso.</p><p class="note"><strong>Clave:</strong> No basta decir qué estuvo mal; hay que indicar cómo avanzar.</p></div>
+<div class="entry"><div class="term">Validación docente <span class="type">criterio humano</span></div>
+<p class="definition">Revisión del académico que confirma, corrige o rechaza una propuesta generada por IA. Mantiene responsabilidad, justicia y criterio pedagógico.</p><p class="note"><strong>Clave:</strong> La IA propone; el profesor valida.</p></div>
+<div class="entry"><div class="term">Bootstrapping <span class="type">mejora</span></div>
+<p class="definition">Proceso de mejorar la forma en que mejoramos: hacer, observar, criticar, ajustar y volver a hacer con mayor capacidad.</p><p class="note"><strong>Clave:</strong> El segundo intento debe ser mejor que el primero.</p></div>
+<div class="entry"><div class="term">Ingeniería educativa <span class="type">diseño</span></div>
+<p class="definition">Diseño sistemático de condiciones, herramientas, memorias, procedimientos y ciclos de mejora para ampliar capacidades de aprendizaje y docencia.</p><p class="note"><strong>Clave:</strong> No reemplaza a la pedagogía; la complementa con diseño, medición, memoria y sistemas.</p></div>
+<div class="entry"><div class="term">Ontología educativa <span class="type">modelo del dominio</span></div>
+<p class="definition">Definición explícita de las entidades y relaciones de un sistema educativo: curso, estudiante, tarea, entrega, evidencia, criterio, intervención.</p><p class="note"><strong>Clave:</strong> Sin ontología, la memoria queda como una bodega de archivos.</p></div>
+<div class="entry"><div class="term">Memoria procedural <span class="type">método validado</span></div>
+<p class="definition">Conjunto de procedimientos aprobados por el académico para revisar, interpretar, registrar y retroalimentar evidencias.</p><p class="note"><strong>Clave:</strong> El agente no solo recibe un prompt; recibe un procedimiento validado.</p></div>
+</section>
+<div class="prompt"><strong>Pregunta para abrir la sesión:</strong><br>¿Cuál de estas palabras creen que usamos todos los días, pero rara vez definimos antes de discutir inteligencia artificial?</div>
+<div class="footer"><strong>Acuerdo inicial:</strong> durante el curso no solo usaremos herramientas de IA. Intentaremos construir un lenguaje común para pensar, recordar, actuar y mejorar juntos.</div>
+</main>
+</article>
+<script>
+let scale = 1;
+function changeFont(delta){
+  scale = Math.max(.82, Math.min(1.35, scale + delta*.06));
+  document.getElementById('content').style.fontSize = scale + 'em';
+}
+</script>
+</body>
+</html>
